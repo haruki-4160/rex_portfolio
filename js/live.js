@@ -1,182 +1,185 @@
-/**
- * Progressive live data fetchers with strict timeouts and safe DOM updates.
- * Falls back silently to the verified static HTML snapshot on failure.
- */
+import { FEATURED_PROJECT, SOCIAL_LINKS } from './data.js';
 
-import { SOCIAL_LINKS, FEATURED_PROJECT } from './data.js';
+const REQUEST_TIMEOUT_MS = 4000;
 
-function isSafeHttpsUrl(value) {
-  if (typeof value !== 'string') return false;
-  try {
-    const parsed = new URL(value);
-    return parsed.protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
-
-async function fetchJson(url, timeoutMs = 4000) {
+async function fetchJsonWithTimeout(url, timeoutMs = REQUEST_TIMEOUT_MS) {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+
   try {
-    const res = await fetch(url, {
+    const response = await fetch(url, {
       signal: controller.signal,
       headers: { Accept: 'application/json' },
     });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
+
+    if (!response.ok) {
+      throw new Error('Request failed');
+    }
+
+    return await response.json();
   } finally {
-    window.clearTimeout(timer);
+    window.clearTimeout(timeoutId);
   }
+}
+
+function updateCountNode(el, value) {
+  if (!el || typeof value !== 'number' || !Number.isFinite(value)) return;
+  const formatted = value.toLocaleString('en-US');
+  const current = el.textContent || '';
+
+  if (/^\s*\d[\d,]*\s*$/.test(current)) {
+    el.textContent = formatted;
+  } else if (/\d[\d,]*/.test(current)) {
+    el.textContent = current.replace(/\d[\d,]*/, formatted);
+  } else {
+    el.textContent = formatted;
+  }
+}
+
+function formatMonthYear(isoString) {
+  if (typeof isoString !== 'string') return '';
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return '';
+
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+}
+
+function isSafeHttpsUrl(url) {
+  return typeof url === 'string' && url.startsWith('https://');
 }
 
 async function refreshDiscordCounts() {
   const membersEl = document.getElementById('discord-members');
   const onlineEl = document.getElementById('discord-online');
-  const noteEl = document.getElementById('discord-status-note');
-  if (!membersEl || !onlineEl) return;
+  const badgeEl = document.getElementById('discord-status-badge');
 
-  const url = `https://discord.com/api/v9/invites/${encodeURIComponent(
-    SOCIAL_LINKS.discordInviteCode
-  )}?with_counts=true`;
+  if (!membersEl && !onlineEl) return;
+  if (!SOCIAL_LINKS.discordInviteCode) return;
 
-  const data = await fetchJson(url);
-  if (!data) return;
+  try {
+    const code = encodeURIComponent(SOCIAL_LINKS.discordInviteCode);
+    const data = await fetchJsonWithTimeout(
+      `https://discord.com/api/v9/invites/${code}?with_counts=true`
+    );
 
-  const members = data.approximate_member_count;
-  const online = data.approximate_presence_count;
-  if (typeof members === 'number' && Number.isFinite(members)) {
-    membersEl.textContent = String(members);
-  }
-  if (typeof online === 'number' && Number.isFinite(online)) {
-    onlineEl.textContent = String(online);
-  }
-  if (
-    noteEl &&
-    typeof members === 'number' &&
-    typeof online === 'number'
-  ) {
-    noteEl.textContent = 'Live';
-    noteEl.classList.add('is-live');
+    const hasMembers =
+      typeof data?.approximate_member_count === 'number' &&
+      Number.isFinite(data.approximate_member_count);
+    const hasOnline =
+      typeof data?.approximate_presence_count === 'number' &&
+      Number.isFinite(data.approximate_presence_count);
+
+    if (hasMembers && hasOnline) {
+      updateCountNode(membersEl, data.approximate_member_count);
+      updateCountNode(onlineEl, data.approximate_presence_count);
+
+      if (badgeEl) {
+        badgeEl.classList.add('is-live');
+      }
+    }
+  } catch {
+    // Keep verified snapshot defaults silently on timeout/CORS/network errors.
   }
 }
 
-function formatMonthYear(iso) {
-  if (typeof iso !== 'string') return '';
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-}
+function buildRepoCard(repo) {
+  const card = document.createElement('a');
+  card.className = 'repo-mini-card';
+  card.href = repo.html_url;
+  card.target = '_blank';
+  card.rel = 'noopener noreferrer';
+  card.setAttribute('data-spotlight', '');
 
-function createRepoRow(repo, indexNum) {
-  const row = document.createElement('article');
-  row.className = 'project-row';
+  const top = document.createElement('div');
+  top.className = 'repo-mini-card__top';
 
-  const index = document.createElement('div');
-  index.className = 'project-row__index mono';
-  index.textContent = String(indexNum).padStart(2, '0');
+  const name = document.createElement('span');
+  name.className = 'repo-mini-card__name';
+  name.textContent = repo.name;
+  top.appendChild(name);
 
-  const main = document.createElement('div');
-  main.className = 'project-row__main';
-
-  const title = document.createElement('h3');
-  title.className = 'project-row__title';
-  title.textContent = repo.name;
-  main.appendChild(title);
-
-  if (repo.description) {
-    const desc = document.createElement('p');
-    desc.className = 'project-row__desc';
-    desc.textContent = repo.description;
-    main.appendChild(desc);
-  }
-
-  const links = document.createElement('div');
-  links.className = 'project-row__links';
-
-  if (isSafeHttpsUrl(repo.homepage)) {
-    const live = document.createElement('a');
-    live.className = 'text-link';
-    live.href = repo.homepage;
-    live.target = '_blank';
-    live.rel = 'noopener noreferrer';
-    live.textContent = 'Live site';
-    links.appendChild(live);
-  }
-
-  if (isSafeHttpsUrl(repo.html_url)) {
-    const src = document.createElement('a');
-    src.className = 'text-link';
-    src.href = repo.html_url;
-    src.target = '_blank';
-    src.rel = 'noopener noreferrer';
-    src.textContent = 'Source code';
-    links.appendChild(src);
-  }
-
-  main.appendChild(links);
-
-  const meta = document.createElement('div');
-  meta.className = 'project-row__meta mono';
-
-  if (repo.language) {
+  if (typeof repo.language === 'string' && repo.language.trim()) {
     const lang = document.createElement('span');
-    lang.textContent = repo.language;
-    meta.appendChild(lang);
+    lang.className = 'repo-mini-card__lang';
+    lang.textContent = repo.language.trim();
+    top.appendChild(lang);
   }
 
-  const updated = formatMonthYear(repo.pushed_at);
-  if (updated) {
-    const dateEl = document.createElement('span');
-    dateEl.textContent = `Updated ${updated}`;
-    meta.appendChild(dateEl);
+  card.appendChild(top);
+
+  if (typeof repo.description === 'string' && repo.description.trim()) {
+    const desc = document.createElement('p');
+    desc.className = 'repo-mini-card__desc';
+    desc.textContent = repo.description.trim();
+    card.appendChild(desc);
   }
 
-  row.append(index, main, meta);
-  return row;
+  const updatedLabel = formatMonthYear(repo.pushed_at);
+  if (updatedLabel) {
+    const meta = document.createElement('span');
+    meta.className = 'repo-mini-card__meta';
+    meta.textContent = `Updated ${updatedLabel}`;
+    card.appendChild(meta);
+  }
+
+  return card;
 }
 
-async function refreshGitHubRepos() {
+async function refreshGithubRepos() {
   const feed = document.getElementById('repo-feed');
-  if (!feed) return;
+  if (!feed || feed.dataset.liveLoaded === 'true') return;
+  if (!SOCIAL_LINKS.githubUser) return;
 
-  const url = `https://api.github.com/users/${encodeURIComponent(
-    SOCIAL_LINKS.githubUser
-  )}/repos?sort=pushed&per_page=6`;
+  try {
+    const user = encodeURIComponent(SOCIAL_LINKS.githubUser);
+    const repos = await fetchJsonWithTimeout(
+      `https://api.github.com/users/${user}/repos?sort=pushed&per_page=6`
+    );
 
-  const repos = await fetchJson(url);
-  if (!Array.isArray(repos)) return;
+    if (!Array.isArray(repos)) return;
 
-  const featuredName = FEATURED_PROJECT.name.toLowerCase();
-  const extras = repos.filter(
-    (repo) =>
-      repo &&
-      !repo.fork &&
-      typeof repo.name === 'string' &&
-      repo.name.toLowerCase() !== featuredName
-  );
+    const featuredLower = (FEATURED_PROJECT.name || '').toLowerCase();
+    const extras = repos.filter((repo) => {
+      if (!repo || typeof repo !== 'object') return false;
+      if (repo.fork === true) return false;
+      if (typeof repo.name !== 'string' || !repo.name.trim()) return false;
+      if (repo.name.toLowerCase() === featuredLower) return false;
+      if (!isSafeHttpsUrl(repo.html_url)) return false;
+      return true;
+    });
 
-  if (extras.length === 0) return;
+    if (extras.length === 0) return;
 
-  const fragment = document.createDocumentFragment();
-  extras.forEach((repo, i) => {
-    fragment.appendChild(createRepoRow(repo, i + 2));
-  });
+    const fragment = document.createDocumentFragment();
+    for (const repo of extras) {
+      fragment.appendChild(buildRepoCard(repo));
+    }
 
-  feed.replaceChildren(fragment);
+    const standby = feed.querySelector('.archive-standby');
+    if (standby) {
+      feed.insertBefore(fragment, standby);
+    } else {
+      feed.appendChild(fragment);
+    }
+
+    feed.dataset.liveLoaded = 'true';
+  } catch {
+    // Keep standby card untouched silently on rate-limit/timeout/network errors.
+  }
 }
 
 export function initLiveData() {
   const run = () => {
     refreshDiscordCounts();
-    refreshGitHubRepos();
+    refreshGithubRepos();
   };
 
-  if ('requestIdleCallback' in window) {
+  if (typeof window.requestIdleCallback === 'function') {
     window.requestIdleCallback(run, { timeout: 2500 });
   } else {
-    window.setTimeout(run, 600);
+    window.setTimeout(run, 900);
   }
 }

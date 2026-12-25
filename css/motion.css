@@ -1,41 +1,414 @@
-/* Restrained Compositor-Only Motion & Reduced-Motion Guards */
-html.js-enabled .reveal {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition:
-    opacity var(--t-reveal) var(--ease-out),
-    transform var(--t-reveal) var(--ease-out);
+/* ==========================================================================
+   REX (@rexn0ir) — 60fps Motion Choreography, Hover FX & Reduced Motion
+   Strictly compositor-safe properties: transform, opacity, clip-path
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes rotate360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-html.js-enabled .reveal.is-visible {
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wordmark-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wordmark-flash {
+  0%,
+  100% {
+    text-shadow: 0 0 0 transparent;
+  }
+  30% {
+    text-shadow: -2px 0 0 rgba(224, 75, 88, 0.72), 2px 0 0 rgba(242, 218, 218, 0.35);
+  }
+  60% {
+    text-shadow: 1px 0 0 rgba(255, 107, 119, 0.5);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portrait-settle {
+  from {
+    opacity: 0.25;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cue-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes scanline-drift {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    transform: translate3d(0, 120vh, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Ambient Running Animations
+   -------------------------------------------------------------------------- */
+.preloader__ring {
+  animation: rotate360 1.4s linear infinite;
+}
+
+.status-dot::after {
+  animation: pulse-ring 2.2s var(--ease-eclipse) infinite;
+}
+
+.orbital-ring--outer {
+  animation: rotate360 60s linear infinite;
+}
+
+.orbital-ring--inner {
+  animation: rotate360 38s linear infinite reverse;
+}
+
+.radar-sweep {
+  animation: rotate360 5.5s linear infinite;
+}
+
+.marquee-track {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.scroll-cue svg {
+  animation: cue-float 2.4s ease-in-out infinite;
+}
+
+/* Ultra-subtle ambient scanline sweep across hero */
+.hero__ambient::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(224, 75, 88, 0.055) 50%,
+    transparent 100%
+  );
+  animation: scanline-drift 9s linear infinite;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Entry Choreography
+   -------------------------------------------------------------------------- */
+.hero .hero__portrait-wrap {
+  animation: portrait-settle 900ms var(--ease-eclipse) both;
+}
+
+.hero .role-badge {
+  animation: hero-fade-up 560ms var(--ease-eclipse) 80ms both;
+}
+
+.hero .hero__title {
+  animation:
+    wordmark-in 680ms var(--ease-eclipse) 140ms both,
+    wordmark-flash 260ms steps(2, end) 680ms 1;
+}
+
+.hero .hero__meta {
+  animation: hero-fade-up 560ms var(--ease-eclipse) 240ms both;
+}
+
+.hero .hero__quote {
+  animation: hero-fade-up 560ms var(--ease-eclipse) 320ms both;
+}
+
+.hero .hero__actions {
+  animation: hero-fade-up 560ms var(--ease-eclipse) 400ms both;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-Reveal Stagger (IntersectionObserver adds .is-visible)
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 620ms var(--ease-eclipse),
+    transform 620ms var(--ease-eclipse);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+.reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
+/* --------------------------------------------------------------------------
+   Marquee Hover/Focus Pause
+   -------------------------------------------------------------------------- */
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   Pointer-Fine Hover, Spotlight, 3D Tilt & Custom Reticle Cursor
+   Strictly gated to hover-capable fine pointers (never stuck on touch!)
+   -------------------------------------------------------------------------- */
 @media (hover: hover) and (pointer: fine) {
-  .text-link svg,
-  .section-link svg,
-  .contact-row__action svg,
-  .btn svg {
-    transition: transform var(--t-fast) var(--ease-out);
+  .brand:hover svg {
+    transform: rotate(90deg);
+  }
+
+  .site-nav a:hover {
+    color: var(--ink-primary);
+  }
+
+  .site-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .btn--primary:hover {
+    background: #a32c41;
+    border-color: var(--crimson-hot);
+  }
+
+  .btn--ghost:hover {
+    background: var(--bg-crimson-dk);
+    border-color: var(--crimson-edge);
+    color: var(--ink-primary);
+  }
+
+  .copy-pill:hover {
+    background: var(--bg-crimson-dk);
+    border-color: var(--crimson-edge);
+  }
+
+  .text-link:hover,
+  .project-link:hover,
+  .archive-standby__link:hover {
+    color: var(--crimson-hot);
+  }
+
+  .text-link:hover::after,
+  .project-link:hover::after,
+  .archive-standby__link:hover::after {
+    transform: scaleX(1);
   }
 
   .text-link:hover svg,
-  .section-link:hover svg,
-  .contact-row:hover .contact-row__action svg,
-  .btn:hover svg {
-    transform: translate3d(2px, -2px, 0);
+  .project-link:hover svg,
+  .archive-standby__link:hover svg {
+    transform: translate3d(3px, -2px, 0);
   }
 
-  .back-to-top svg {
-    transition: transform var(--t-fast) var(--ease-out);
+  .scroll-cue:hover {
+    color: var(--ink-primary);
   }
 
-  .back-to-top:hover svg {
+  .hero__title:hover::after {
+    transform: translateX(130%);
+    transition: transform 760ms var(--ease-eclipse);
+  }
+
+  .pillar-card:hover,
+  .game-chip:hover,
+  .project-card:hover,
+  .repo-mini-card:hover,
+  .skill-card:hover {
+    border-color: var(--border-blood);
+  }
+
+  .hud-corners:hover::before {
+    opacity: 1;
+  }
+
+  .signal-row:hover {
+    border-bottom-color: var(--border-blood);
+  }
+
+  .signal-row:hover::before {
+    transform: translateX(0);
+  }
+
+  .signal-row:hover .signal-row__icon {
+    color: var(--crimson-hot);
+    transform: translate3d(4px, -2px, 0);
+  }
+
+  .back-to-top:hover {
+    background: var(--bg-crimson-dk);
+  }
+
+  .back-to-top:hover .back-to-top__icon,
+  .back-to-top:hover > svg:last-child {
     transform: translate3d(0, -2px, 0);
+  }
+
+  /* Pointer-tracked radial crimson spotlight surface shimmer */
+  [data-spotlight] {
+    position: relative;
+  }
+
+  [data-spotlight]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(224, 75, 88, 0.14),
+      rgba(142, 38, 56, 0.04) 45%,
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity 280ms var(--ease-hud);
+    z-index: 1;
+  }
+
+  [data-spotlight]:hover::after {
+    opacity: 1;
+  }
+
+  /* 3D tilt cards (smooth compositor reset on pointer leave) */
+  [data-tilt] {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* Magnetic buttons */
+  [data-magnetic] {
+    will-change: transform;
+  }
+
+  /* Custom Crimson Reticle Cursor — ONLY active when JS sets html.has-custom-cursor */
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor .cursor-dot,
+  html.has-custom-cursor .cursor-ring {
+    display: block;
+  }
+
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    border-radius: var(--r-full);
+    background: var(--crimson-hot);
+    box-shadow: 0 0 10px rgba(255, 107, 119, 0.85);
+    transform-origin: center;
+    transition:
+      scale var(--t-fast) var(--ease-hud),
+      opacity var(--t-fast) var(--ease-hud);
+  }
+
+  .cursor-ring {
+    width: 32px;
+    height: 32px;
+    margin-left: -16px;
+    margin-top: -16px;
+    border-radius: var(--r-full);
+    border: 1px solid rgba(224, 75, 88, 0.65);
+    transform-origin: center;
+    transition:
+      scale 220ms var(--ease-hud),
+      border-color var(--t-fast) var(--ease-hud),
+      background-color var(--t-fast) var(--ease-hud),
+      opacity var(--t-fast) var(--ease-hud);
+  }
+
+  .cursor-dot.is-hovering {
+    scale: 0.7;
+  }
+
+  .cursor-ring.is-hovering {
+    border-color: var(--crimson-hot);
+    background: rgba(224, 75, 88, 0.12);
+    scale: 1.55;
+  }
+
+  .cursor-ring.is-copy {
+    border-color: var(--ink-primary);
+    border-style: dashed;
+    scale: 1.4;
+  }
+
+  .cursor-ring.is-clicking {
+    scale: 0.78;
+    background: rgba(255, 107, 119, 0.22);
+  }
+
+  .cursor-dot.is-clicking {
+    scale: 1.5;
   }
 }
 
+/* --------------------------------------------------------------------------
+   Universal Reduced Motion Guard
+   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -49,8 +422,46 @@ html.js-enabled .reveal.is-visible {
     transition-duration: 0.01ms !important;
   }
 
-  html.js-enabled .reveal {
-    opacity: 1;
-    transform: none;
+  .ember-canvas,
+  #ember-canvas,
+  .cursor-dot,
+  .cursor-ring,
+  .preloader,
+  #preloader {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .hero__ambient::after {
+    display: none !important;
+  }
+
+  /* Convert marquee into a clean static wrap grid */
+  .marquee-wrap {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    width: 100%;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+    width: 100%;
+  }
+
+  .marquee-group[aria-hidden='true'] {
+    display: none !important;
   }
 }
