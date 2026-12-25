@@ -64,21 +64,44 @@ html.js-enabled [data-reveal='up'] {
 
 html.js-enabled [data-reveal='left'] {
   opacity: 0;
-  transform: translate3d(-34px, 0, 0);
+  transform: translate3d(-18px, 0, 0);
 }
 
 html.js-enabled [data-reveal='right'] {
   opacity: 0;
-  transform: translate3d(34px, 0, 0);
+  transform: translate3d(18px, 0, 0);
+}
+
+@media (min-width: 768px) {
+  html.js-enabled [data-reveal='left'] {
+    transform: translate3d(-34px, 0, 0);
+  }
+
+  html.js-enabled [data-reveal='right'] {
+    transform: translate3d(34px, 0, 0);
+  }
+}
+
+html.js-enabled [data-reveal='iris'] {
+  opacity: 0;
+  transform: scale(0.92);
+  clip-path: circle(42% at 50% 50%);
+  transition:
+    opacity 760ms var(--ease) 120ms,
+    transform 880ms var(--ease) 120ms,
+    clip-path 920ms var(--ease) 120ms;
+}
+
+html.js-enabled.is-ready [data-reveal='iris'],
+html.js-enabled [data-reveal='iris'].is-visible {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: circle(75% at 50% 50%);
 }
 
 html.js-enabled [data-reveal='curtain'] {
   opacity: 0.25;
-  clip-path: inset(0 14% 0 14% round 14px);
-}
-
-html.js-enabled [data-reveal='iris'] {
-  clip-path: circle(12% at 50% 50%);
+  clip-path: inset(0 10% 0 10% round 14px);
 }
 
 html.js-enabled [data-reveal='line'] .energy-divider__line {
@@ -90,10 +113,6 @@ html.js-enabled [data-reveal].is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   clip-path: inset(0 0 0 0 round 14px);
-}
-
-html.js-enabled [data-reveal='iris'].is-visible {
-  clip-path: circle(75% at 50% 50%);
 }
 
 html.js-enabled [data-reveal='line'].is-visible .energy-divider__line {

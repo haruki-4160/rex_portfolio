@@ -11,7 +11,7 @@
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
 function initDirectionalReveals(reduced) {
-  const nodes = document.querySelectorAll('[data-reveal]');
+  const nodes = document.querySelectorAll('[data-reveal]:not([data-reveal="iris"])');
   if (!nodes.length) return;
 
   if (reduced || !('IntersectionObserver' in window)) {
@@ -27,10 +27,96 @@ function initDirectionalReveals(reduced) {
         io.unobserve(entry.target);
       });
     },
-    { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
+    { threshold: 0.05, rootMargin: '0px 0px -4% 0px' }
   );
 
   nodes.forEach((n) => io.observe(n));
+
+  // Safety sweep: ensure anything already scrolled into/above viewport reveals
+  const sweep = () => {
+    const vh = window.innerHeight;
+    nodes.forEach((n) => {
+      if (n.classList.contains('is-visible')) return;
+      const r = n.getBoundingClientRect();
+      if (r.top < vh * 0.96) {
+        n.classList.add('is-visible');
+        io.unobserve(n);
+      }
+    });
+  };
+  window.addEventListener('scroll', sweep, { passive: true });
+  window.requestAnimationFrame(sweep);
+}
+
+/**
+ * Lightweight desktop lerp smooth-scroll (zero dependencies).
+ * Touch/mobile keeps native OS momentum scrolling; yields to anchors/scrollbar/keyboard.
+ */
+function initSmoothWheelScroll() {
+  let targetY = window.scrollY;
+  let currentY = window.scrollY;
+  let rafId = 0;
+
+  const maxScroll = () =>
+    Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+  const syncFromWindow = () => {
+    if (!rafId) {
+      targetY = window.scrollY;
+      currentY = window.scrollY;
+    }
+  };
+
+  const step = () => {
+    const diff = targetY - currentY;
+    if (Math.abs(diff) < 0.5) {
+      currentY = targetY;
+      window.scrollTo({ top: currentY, behavior: 'instant' });
+      rafId = 0;
+      return;
+    }
+    currentY += diff * 0.1;
+    window.scrollTo({ top: currentY, behavior: 'instant' });
+    rafId = window.requestAnimationFrame(step);
+  };
+
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      if (e.ctrlKey || e.metaKey || document.body.classList.contains('drawer-open')) return;
+      e.preventDefault();
+      if (!rafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+      targetY = clamp(targetY + e.deltaY, 0, maxScroll());
+      if (!rafId) rafId = window.requestAnimationFrame(step);
+    },
+    { passive: false }
+  );
+
+  // Stop wheel lerp immediately if user clicks anchor, presses keys, or drags scrollbar
+  window.addEventListener('scroll', syncFromWindow, { passive: true });
+  document.addEventListener('pointerdown', (e) => {
+    if (e.clientX >= document.documentElement.clientWidth - 20 && rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  });
+  document.querySelectorAll('a[href^="#"], #back-to-top').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key) && rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  });
 }
 
 function initScrollChoreography(reduced) {
@@ -217,6 +303,7 @@ export function initMotion() {
   initDirectionalReveals(reduced);
   initScrollChoreography(reduced);
   if (finePointer && !reduced) {
+    initSmoothWheelScroll();
     initPointerFX();
   }
 }
