@@ -17,7 +17,7 @@ export const SOCIAL_LINKS = {
   discordInviteCode: 'DVBGTy8NtD',
   discordInviteUrl: 'https://discord.gg/DVBGTy8NtD',
   nocterraUrl: 'https://nocterra-teal.vercel.app/',
-  instagramUrl: 'https://www.instagram.com/rexn0ir',
+  instagramUrl: 'https://www.instagram.com/_4.m.a.r_',
   githubUser: 'AMAR12324Q34556',
   githubUrl: 'https://github.com/AMAR12324Q34556',
 };
@@ -86,7 +86,7 @@ export const LEADERSHIP_DATA = [
     name: 'REX',
     role: 'Owner',
     isOwner: true,
-    href: 'https://www.instagram.com/rexn0ir',
+    href: 'https://www.instagram.com/_4.m.a.r_',
   },
   {
     name: 'HARUKI',
