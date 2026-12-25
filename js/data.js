@@ -80,22 +80,3 @@ export const FEATURED_PROJECT = {
  * ];
  */
 export const SKILLS_DATA = [];
-
-export const LEADERSHIP_DATA = [
-  {
-    name: 'REX',
-    role: 'Owner',
-    isOwner: true,
-    href: 'https://www.instagram.com/_4.m.a.r_',
-  },
-  {
-    name: 'HARUKI',
-    role: 'Co-Founder',
-    isOwner: false,
-  },
-  {
-    name: 'KASPER',
-    role: 'Head Admin',
-    isOwner: false,
-  },
-];

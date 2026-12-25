@@ -1424,116 +1424,7 @@ body.drawer-open .site-header {
 }
 
 /* --------------------------------------------------------------------------
-   7. Leadership Circle
-   -------------------------------------------------------------------------- */
-.leadership-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.9rem;
-}
-
-.leader-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.6rem;
-  padding: 1.65rem 1.25rem;
-  border-radius: var(--r-md);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-  transition: border-color var(--t-base) var(--ease-hud), transform var(--t-base) var(--ease-hud);
-}
-
-.leader-card--owner {
-  background: linear-gradient(165deg, rgba(142, 38, 56, 0.18) 0%, var(--bg-surface) 58%);
-  border-color: var(--border-blood);
-}
-
-.leader-monogram,
-.leader-card__crest {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  border-radius: var(--r-full);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-muted);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-  margin-bottom: 0.25rem;
-}
-
-.leader-card__crest .icon--star {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  width: 14px;
-  height: 14px;
-  color: var(--crimson-hot);
-  filter: drop-shadow(0 0 6px rgba(255, 107, 119, 0.85));
-}
-
-.leader-card--owner .leader-monogram,
-.leader-card--owner .leader-card__crest {
-  border-color: var(--crimson-edge);
-  box-shadow: 0 0 24px rgba(224, 75, 88, 0.28);
-}
-
-.leader-card__body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.leader-name,
-.leader-card__name {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--ink-primary);
-  text-transform: uppercase;
-}
-
-.leader-role,
-.leader-card__role {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--crimson-edge);
-}
-
-.leader-handle,
-.leader-card__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  min-height: 44px;
-  padding-inline: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-  transition: color var(--t-fast) var(--ease-hud);
-}
-
-.leader-card__link svg {
-  width: 14px;
-  height: 14px;
-  color: var(--crimson-edge);
-}
-
-/* --------------------------------------------------------------------------
-   8. Signal / Connect Footer
+   7. Signal / Connect Footer
    -------------------------------------------------------------------------- */
 .signal {
   padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
@@ -1778,11 +1669,6 @@ body.drawer-open .site-header {
 
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .leadership-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.1rem;
   }
 
   .signal-row {

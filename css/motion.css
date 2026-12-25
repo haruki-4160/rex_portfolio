@@ -273,18 +273,12 @@
   .game-chip:hover,
   .project-card:hover,
   .repo-mini-card:hover,
-  .skill-card:hover,
-  .leader-card:hover {
+  .skill-card:hover {
     border-color: var(--border-blood);
   }
 
   .hud-corners:hover::before {
     opacity: 1;
-  }
-
-  .leader-handle:hover,
-  .leader-card__link:hover {
-    color: var(--crimson-hot);
   }
 
   .signal-row:hover {
