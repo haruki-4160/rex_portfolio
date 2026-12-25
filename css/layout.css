@@ -476,6 +476,7 @@ body.drawer-open .site-header {
 .eclipse-portrait__frame {
   width: 100%;
   height: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid rgba(220, 199, 165, 0.28);
@@ -484,9 +485,14 @@ body.drawer-open .site-header {
     0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
+.eclipse-portrait__frame picture,
 .eclipse-portrait__frame img {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+.eclipse-portrait__frame img {
   object-fit: cover;
   object-position: center 22%;
 }
@@ -622,6 +628,7 @@ body.drawer-open .site-header {
    01 // NOCTERRA Showcase
    -------------------------------------------------------------------------- */
 .banner-stage {
+  width: 100%;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--line-gold);
@@ -631,12 +638,18 @@ body.drawer-open .site-header {
   box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
 }
 
-.banner-stage img {
+.banner-stage picture {
+  display: block;
   width: 100%;
-  height: 114%;
-  margin-top: -4%;
+  height: 100%;
+}
+
+.banner-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  will-change: transform;
+  object-position: center;
 }
 
 .split-showcase {
@@ -657,6 +670,7 @@ body.drawer-open .site-header {
   position: relative;
   width: 148px;
   height: 148px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
 }
@@ -679,16 +693,23 @@ body.drawer-open .site-header {
 .emblem-photo {
   width: 118px;
   height: 118px;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
   border: 1.5px solid var(--crimson);
   box-shadow: 0 0 32px rgba(224, 75, 88, 0.25);
 }
 
+.emblem-photo picture,
 .emblem-photo img {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+.emblem-photo img {
   object-fit: cover;
+  object-position: center;
 }
 
 .display-sub {
