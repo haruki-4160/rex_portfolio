@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>REX (@rexn0ir) — Owner of NOCTERRA</title>
+    <meta
+      name="description"
+      content="REX (@rexn0ir) — Creator and Owner of NOCTERRA, The Land of Eternal Night. Discord community, web builds, and gaming universe."
+    />
+    <meta name="theme-color" content="#080808" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="REX (@rexn0ir) — Owner of NOCTERRA" />
+    <meta
+      property="og:description"
+      content="The Land of Eternal Night — Same Server, Bigger Dreams."
+    />
+    <meta property="og:image" content="assets/nocterra_banner-1400.webp" />
+    <meta
+      property="og:image:alt"
+      content="NOCTERRA banner featuring a crimson eclipse moon and dark gothic horizon"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="REX (@rexn0ir) — Owner of NOCTERRA" />
+    <meta
+      name="twitter:description"
+      content="The Land of Eternal Night — Same Server, Bigger Dreams."
+    />
+    <meta name="twitter:image" content="assets/nocterra_banner-1400.webp" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Critical First-Paint Guard -->
+    <style>
+      html,
+      body {
+        background: #080808;
+        color: #f2dada;
+      }
+      .skip-link {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 120;
+        padding: 0.65rem 1rem;
+        background: #8e2638;
+        color: #f2dada;
+        border-radius: 6px;
+        text-decoration: none;
+        transform: translateY(-160%);
+      }
+      .skip-link:focus-visible {
+        transform: translateY(0);
+      }
+      .preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: #080808;
+      }
+      .preloader-skip .preloader {
+        display: none;
+      }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js-enabled');
+        try {
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced || window.sessionStorage.getItem('rex_booted')) {
+            root.classList.add('preloader-skip');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+
+    <!-- App Module -->
+    <script type="module" src="js/main.js"></script>
+  </head>
+
+  <body>
+    <!-- Inline SVG Icon Sprite -->
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+    >
+      <defs>
+        <symbol id="icon-star" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"
+          />
+        </symbol>
+
+        <symbol id="icon-discord" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M19.73 4.87a18.2 18.2 0 0 0-4.49-1.4 12.6 12.6 0 0 0-.58 1.2 16.84 16.84 0 0 0-5.32 0 12.6 12.6 0 0 0-.59-1.2 18.2 18.2 0 0 0-4.48 1.4C1.43 9.1.66 13.22 1.05 17.28a18.37 18.37 0 0 0 5.5 2.79 13.5 13.5 0 0 0 1.18-1.92 11.9 11.9 0 0 1-1.85-.89c.15-.11.3-.23.45-.35a13.05 13.05 0 0 0 11.34 0c.15.12.3.24.45.35-.6.35-1.22.65-1.86.89.34.67.74 1.32 1.19 1.92a18.34 18.34 0 0 0 5.5-2.79c.45-4.7-.77-8.79-3.22-12.41ZM8.35 14.78c-1.08 0-1.97-.99-1.97-2.2 0-1.22.87-2.22 1.97-2.22s1.98 1 1.97 2.22c0 1.21-.87 2.2-1.97 2.2Zm7.3 0c-1.08 0-1.97-.99-1.97-2.2 0-1.22.87-2.22 1.97-2.22s1.98 1 1.97 2.22c0 1.21-.87 2.2-1.97 2.2Z"
+          />
+        </symbol>
+
+        <symbol id="icon-instagram" viewBox="0 0 24 24">
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+          <circle
+            cx="12"
+            cy="12"
+            r="4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+          <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" />
+        </symbol>
+
+        <symbol id="icon-github" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"
+          />
+        </symbol>
+
+        <symbol id="icon-external" viewBox="0 0 24 24">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M14 4h6v6M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"
+          />
+        </symbol>
+
+        <symbol id="icon-copy" viewBox="0 0 24 24">
+          <rect
+            x="9"
+            y="9"
+            width="11"
+            height="11"
+            rx="2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+          />
+        </symbol>
+
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 12.5l4.5 4.5L19 7.5"
+          />
+        </symbol>
+
+        <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M7 17L17 7M9 7h8v8"
+          />
+        </symbol>
+
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 19V5M6 11l6-6 6 6"
+          />
+        </symbol>
+
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 9l6 6 6-6"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Ambient Crimson Ember Canvas -->
+    <canvas id="ember-canvas" class="ember-canvas" aria-hidden="true"></canvas>
+
+    <!-- Boot Preloader -->
+    <div id="preloader" class="preloader" role="status" aria-label="Loading">
+      <div class="preloader__inner">
+        <svg class="preloader__ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle
+            class="preloader__track"
+            cx="60"
+            cy="60"
+            r="50"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+          />
+          <circle
+            class="preloader__arc"
+            cx="60"
+            cy="60"
+            r="50"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+        <svg class="preloader__star" aria-hidden="true">
+          <use href="#icon-star" />
+        </svg>
+        <p class="preloader__label">NOCTERRA.OS // INIT</p>
+      </div>
+    </div>
+
+    <!-- Sticky Glass HUD Header -->
+    <header id="site-header" class="site-header">
+      <div class="scroll-progress" aria-hidden="true"></div>
+      <div class="container site-header__inner">
+        <a class="brand" href="#top" aria-label="REX — Back to top">
+          <svg class="brand__star" aria-hidden="true">
+            <use href="#icon-star" />
+          </svg>
+          <span class="brand__text">REX</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="site-nav__link" href="#nocterra">Nocterra</a>
+          <a class="site-nav__link" href="#archive">Archive</a>
+          <a class="site-nav__link" href="#loadout">Loadout</a>
+          <a class="site-nav__link" href="#circle">Circle</a>
+          <a class="site-nav__link" href="#signal">Signal</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="copy-pill copy-pill--header"
+            data-copy="@rexn0ir"
+            aria-label="Copy Discord handle @rexn0ir"
+          >
+            <svg class="icon icon--copy" aria-hidden="true">
+              <use href="#icon-copy" />
+            </svg>
+            <svg class="icon icon--check" aria-hidden="true">
+              <use href="#icon-check" />
+            </svg>
+            <span class="handle-label">@rexn0ir</span>
+          </button>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span class="menu-toggle__bar" aria-hidden="true"></span>
+            <span class="menu-toggle__bar" aria-hidden="true"></span>
+            <span class="menu-toggle__bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+        <a class="mobile-drawer__link" href="#nocterra">Nocterra</a>
+        <a class="mobile-drawer__link" href="#archive">Archive</a>
+        <a class="mobile-drawer__link" href="#loadout">Loadout</a>
+        <a class="mobile-drawer__link" href="#circle">Circle</a>
+        <a class="mobile-drawer__link" href="#signal">Signal</a>
+      </nav>
+      <div class="mobile-drawer__actions">
+        <button
+          type="button"
+          class="copy-pill"
+          data-copy="@rexn0ir"
+          aria-label="Copy Discord handle @rexn0ir"
+        >
+          <svg class="icon icon--copy" aria-hidden="true">
+            <use href="#icon-copy" />
+          </svg>
+          <svg class="icon icon--check" aria-hidden="true">
+            <use href="#icon-check" />
+          </svg>
+          <span class="handle-label">@rexn0ir</span>
+        </button>
+        <a
+          class="btn btn--primary"
+          href="https://discord.gg/DVBGTy8NtD"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-discord" />
+          </svg>
+          <span>Join Discord</span>
+        </a>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- HERO -->
+      <section id="top" class="hero">
+        <div class="hero__ambient" aria-hidden="true"></div>
+
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <div class="role-badge reveal" style="--i: 0">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>OWNER // NOCTERRA</span>
+            </div>
+
+            <h1 class="hero__title" data-text="REX">REX</h1>
+
+            <div class="hero__meta reveal" style="--i: 2">
+              <button
+                type="button"
+                class="copy-pill"
+                data-copy="@rexn0ir"
+                aria-label="Copy Discord handle @rexn0ir"
+              >
+                <svg class="icon icon--copy" aria-hidden="true">
+                  <use href="#icon-copy" />
+                </svg>
+                <svg class="icon icon--check" aria-hidden="true">
+                  <use href="#icon-check" />
+                </svg>
+                <span class="handle-label">@rexn0ir</span>
+              </button>
+            </div>
+
+            <p class="hero__quote reveal" style="--i: 3">
+              The Land of Eternal Night — Same Server, Bigger Dreams.
+            </p>
+
+            <div class="hero__actions reveal" style="--i: 4">
+              <a
+                class="btn btn--primary"
+                href="https://discord.gg/DVBGTy8NtD"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-discord" />
+                </svg>
+                <span>Join Discord</span>
+              </a>
+              <a class="btn btn--ghost" href="#nocterra" data-magnetic>
+                <span>Explore Work</span>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-arrow-up-right" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__visual">
+            <div class="orbital-frame" data-parallax="0.12">
+              <svg
+                class="orbital-ring orbital-ring--outer"
+                viewBox="0 0 560 560"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="280"
+                  cy="280"
+                  r="272"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="4 10"
+                />
+                <circle cx="280" cy="8" r="3" fill="currentColor" />
+              </svg>
+
+              <svg
+                class="orbital-ring orbital-ring--inner"
+                viewBox="0 0 560 560"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="280"
+                  cy="280"
+                  r="242"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="120 26 24 26"
+                />
+                <path
+                  fill="currentColor"
+                  d="M280 28C281 36 285 40 293 41C285 42 281 46 280 54C279 46 275 42 267 41C275 40 279 36 280 28Z"
+                />
+              </svg>
+
+              <svg
+                class="orbital-star orbital-star--a"
+                aria-hidden="true"
+              >
+                <use href="#icon-star" />
+              </svg>
+              <svg
+                class="orbital-star orbital-star--b"
+                aria-hidden="true"
+              >
+                <use href="#icon-star" />
+              </svg>
+
+              <div class="hero__portrait-wrap">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="assets/rex-480.webp 480w, assets/rex-800.webp 800w"
+                    sizes="(max-width: 767px) 92vw, 520px"
+                  />
+                  <img
+                    src="images/rex.png"
+                    width="1200"
+                    height="1200"
+                    alt="REX — Creator and Owner of NOCTERRA"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="hero__portrait-img"
+                  />
+                </picture>
+                <div class="hero__portrait-scrim" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hero__telemetry">
+          <div class="hero__telemetry-meta">
+            <span>EST. 2025</span>
+            <span class="hero__telemetry-sep" aria-hidden="true">·</span>
+            <span>NOCTERRA.SYS</span>
+          </div>
+          <a class="scroll-cue" href="#nocterra">
+            <span>SCROLL</span>
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-chevron-down" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- 01 // FEATURED WORLD: NOCTERRA -->
+      <section id="nocterra" class="section nocterra">
+        <div class="container">
+          <div class="section-divider" aria-hidden="true">
+            <svg class="icon icon--star">
+              <use href="#icon-star" />
+            </svg>
+          </div>
+
+          <div class="section-head reveal">
+            <p class="section-eyebrow">01 // FEATURED WORLD</p>
+            <h2 class="section-title">NOCTERRA</h2>
+          </div>
+
+          <div class="nocterra-card hud-corners" data-spotlight>
+            <div class="nocterra__banner">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/nocterra_banner-768.webp   768w,
+                    assets/nocterra_banner-1400.webp 1400w
+                  "
+                  sizes="(max-width: 767px) 100vw, 1140px"
+                />
+                <img
+                  src="images/nocterra_banner.png"
+                  width="2048"
+                  height="768"
+                  alt="NOCTERRA banner featuring a crimson eclipse moon and dark gothic horizon"
+                  loading="lazy"
+                  decoding="async"
+                  class="nocterra__banner-img"
+                  data-parallax="0.08"
+                />
+              </picture>
+              <div class="nocterra__banner-scrim" aria-hidden="true"></div>
+              <span class="nocterra__banner-badge">EST. 2025</span>
+            </div>
+
+            <div class="nocterra__body">
+              <div class="nocterra__identity">
+                <div class="nocterra__emblem">
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcset="
+                        assets/nocterra_profile-320.webp 320w,
+                        assets/nocterra_profile-640.webp 640w
+                      "
+                      sizes="(max-width: 767px) 88px, 116px"
+                    />
+                    <img
+                      src="images/nocterra_profile.png"
+                      width="1254"
+                      height="1254"
+                      alt="NOCTERRA emblem"
+                      loading="lazy"
+                      decoding="async"
+                      class="nocterra__emblem-img"
+                    />
+                  </picture>
+                </div>
+
+                <div class="nocterra__info">
+                  <h3 class="nocterra__name">NOCTERRA</h3>
+                  <p class="nocterra__subtitle">The Land of Eternal Night</p>
+                  <p class="nocterra__motto">Play + Chat + Vibe</p>
+                </div>
+              </div>
+
+              <div class="nocterra__stats-row">
+                <div id="discord-status-badge" class="stats-badge">
+                  <span class="status-dot status-dot--live" aria-hidden="true"></span>
+                  <span><span id="discord-members">22</span> Members</span>
+                  <span class="stats-sep" aria-hidden="true">·</span>
+                  <span><span id="discord-online">17</span> Online</span>
+                  <span class="stats-tag">FOUNDED 2025</span>
+                </div>
+
+                <div class="nocterra__ctas">
+                  <a
+                    class="btn btn--primary"
+                    href="https://discord.gg/DVBGTy8NtD"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-magnetic
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-discord" />
+                    </svg>
+                    <span>Open Invite · DVBGTy8NtD</span>
+                  </a>
+                  <a
+                    class="btn btn--ghost"
+                    href="https://nocterra-teal.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-magnetic
+                  >
+                    <span>Visit Website</span>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-external" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="pillars-grid">
+                <div class="pillar-card reveal" style="--i: 0" data-spotlight>
+                  <div class="pillar-card__head">
+                    <span class="pillar-card__num">01</span>
+                    <svg class="icon icon--star" aria-hidden="true">
+                      <use href="#icon-star" />
+                    </svg>
+                  </div>
+                  <p class="pillar-card__title">Gaming</p>
+                </div>
+                <div class="pillar-card reveal" style="--i: 1" data-spotlight>
+                  <div class="pillar-card__head">
+                    <span class="pillar-card__num">02</span>
+                    <svg class="icon icon--star" aria-hidden="true">
+                      <use href="#icon-star" />
+                    </svg>
+                  </div>
+                  <p class="pillar-card__title">Friendships</p>
+                </div>
+                <div class="pillar-card reveal" style="--i: 2" data-spotlight>
+                  <div class="pillar-card__head">
+                    <span class="pillar-card__num">03</span>
+                    <svg class="icon icon--star" aria-hidden="true">
+                      <use href="#icon-star" />
+                    </svg>
+                  </div>
+                  <p class="pillar-card__title">Voice Chat</p>
+                </div>
+                <div class="pillar-card reveal" style="--i: 3" data-spotlight>
+                  <div class="pillar-card__head">
+                    <span class="pillar-card__num">04</span>
+                    <svg class="icon icon--star" aria-hidden="true">
+                      <use href="#icon-star" />
+                    </svg>
+                  </div>
+                  <p class="pillar-card__title">Events</p>
+                </div>
+              </div>
+
+              <p class="nocterra__ethos reveal">
+                Good People + Great Vibes + Stronger Together · Different People + Same Sky
+              </p>
+
+              <div class="marquee-wrap" aria-label="Games played in Nocterra">
+                <div class="marquee-track">
+                  <ul class="marquee-group">
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Free Fire</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Valorant</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Minecraft</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>eFootball</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Roblox</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>BGMI</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Wuthering Waves</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Call of Duty</span>
+                    </li>
+                  </ul>
+
+                  <ul class="marquee-group" aria-hidden="true">
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Free Fire</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Valorant</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Minecraft</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>eFootball</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Roblox</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>BGMI</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Wuthering Waves</span>
+                    </li>
+                    <li class="game-chip">
+                      <svg class="icon icon--star" aria-hidden="true">
+                        <use href="#icon-star" />
+                      </svg>
+                      <span>Call of Duty</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 // ARCHIVE -->
+      <section id="archive" class="section archive">
+        <div class="container">
+          <div class="section-divider" aria-hidden="true">
+            <svg class="icon icon--star">
+              <use href="#icon-star" />
+            </svg>
+          </div>
+
+          <div class="section-head reveal">
+            <p class="section-eyebrow">02 // ARCHIVE</p>
+            <h2 class="section-title">Selected Builds</h2>
+          </div>
+
+          <div class="archive-grid">
+            <article
+              class="project-card project-card--featured hud-corners reveal"
+              data-tilt
+            >
+              <div class="project-card__top">
+                <span class="project-card__eyebrow">FEATURED REPOSITORY</span>
+                <span class="project-card__meta">UPDATED DEC 2026</span>
+              </div>
+
+              <h3 class="project-card__title">NOCTERRA-</h3>
+
+              <p class="project-card__desc">
+                Official web experience for the NOCTERRA Discord community — built with HTML, CSS, and JavaScript (primary repo language: CSS).
+              </p>
+
+              <ul class="tag-list">
+                <li class="tag-list__item">Custom AI Boot Loader</li>
+                <li class="tag-list__item">JARVIS-Inspired HUD</li>
+                <li class="tag-list__item">Custom Cursor</li>
+                <li class="tag-list__item">Gaming Universe Showcase</li>
+                <li class="tag-list__item">Admin Roster</li>
+              </ul>
+
+              <div class="project-card__footer">
+                <ul class="stack-pills">
+                  <li class="stack-pill">HTML</li>
+                  <li class="stack-pill">CSS</li>
+                  <li class="stack-pill">JavaScript</li>
+                </ul>
+
+                <div class="project-card__links">
+                  <a
+                    class="project-link project-link--primary"
+                    href="https://nocterra-teal.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Live Preview</span>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-external" />
+                    </svg>
+                  </a>
+                  <a
+                    class="project-link"
+                    href="https://github.com/AMAR12324Q34556/NOCTERRA-"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-github" />
+                    </svg>
+                    <span>GitHub Repo</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <div id="repo-feed" class="repo-feed">
+              <article class="archive-standby reveal" data-spotlight>
+                <p class="archive-standby__eyebrow">GITHUB // AMAR12324Q34556</p>
+                <h3 class="archive-standby__title">Archive Expanding</h3>
+                <p class="archive-standby__desc">
+                  Additional public repositories appear here automatically.
+                </p>
+                <a
+                  class="archive-standby__link"
+                  href="https://github.com/AMAR12324Q34556"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-github" />
+                  </svg>
+                  <span>View GitHub Profile</span>
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-arrow-up-right" />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 // LOADOUT -->
+      <section id="loadout" class="section loadout">
+        <div class="container">
+          <div class="section-divider" aria-hidden="true">
+            <svg class="icon icon--star">
+              <use href="#icon-star" />
+            </svg>
+          </div>
+
+          <div class="section-head reveal">
+            <p class="section-eyebrow">03 // LOADOUT</p>
+            <h2 class="section-title">Arsenal &amp; Capabilities</h2>
+          </div>
+
+          <div id="loadout-container" class="loadout-container">
+            <div class="radar-module hud-corners reveal">
+              <div class="radar-stage" aria-hidden="true">
+                <svg class="radar-rings" viewBox="0 0 220 220">
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="100"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="4 6"
+                  />
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="68"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="3 5"
+                  />
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="36"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="110"
+                    y1="10"
+                    x2="110"
+                    y2="210"
+                    stroke="currentColor"
+                    stroke-width="0.6"
+                    opacity="0.35"
+                  />
+                  <line
+                    x1="10"
+                    y1="110"
+                    x2="210"
+                    y2="110"
+                    stroke="currentColor"
+                    stroke-width="0.6"
+                    opacity="0.35"
+                  />
+                </svg>
+                <div class="radar-sweep"></div>
+                <svg class="radar-star">
+                  <use href="#icon-star" />
+                </svg>
+              </div>
+
+              <div class="radar-info">
+                <p class="status-chip">[COMING SOON // TRANSMITTING]</p>
+                <p class="radar-copy">
+                  Skill matrix awaiting calibration. Slots ready for live deployment.
+                </p>
+              </div>
+
+              <div class="slot-grid">
+                <div class="slot-card">
+                  <span class="slot-card__id">SLOT 01</span>
+                  <span class="slot-card__state">STANDBY</span>
+                </div>
+                <div class="slot-card">
+                  <span class="slot-card__id">SLOT 02</span>
+                  <span class="slot-card__state">STANDBY</span>
+                </div>
+                <div class="slot-card">
+                  <span class="slot-card__id">SLOT 03</span>
+                  <span class="slot-card__state">STANDBY</span>
+                </div>
+                <div class="slot-card">
+                  <span class="slot-card__id">SLOT 04</span>
+                  <span class="slot-card__state">STANDBY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 // LEADERSHIP CIRCLE -->
+      <section id="circle" class="section circle">
+        <div class="container">
+          <div class="section-divider" aria-hidden="true">
+            <svg class="icon icon--star">
+              <use href="#icon-star" />
+            </svg>
+          </div>
+
+          <div class="section-head reveal">
+            <p class="section-eyebrow">04 // LEADERSHIP</p>
+            <h2 class="section-title">Nocterra Circle</h2>
+          </div>
+
+          <div class="leadership-grid">
+            <article class="leader-card leader-card--owner reveal" style="--i: 0" data-spotlight>
+              <div class="leader-card__crest" aria-hidden="true">
+                <span class="leader-card__initial">R</span>
+                <svg class="icon icon--star">
+                  <use href="#icon-star" />
+                </svg>
+              </div>
+              <div class="leader-card__body">
+                <h3 class="leader-card__name">REX</h3>
+                <p class="leader-card__role">Owner</p>
+                <a
+                  class="leader-card__link"
+                  href="https://www.instagram.com/rexn0ir"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-instagram" />
+                  </svg>
+                  <span>@rexn0ir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="leader-card reveal" style="--i: 1" data-spotlight>
+              <div class="leader-card__crest" aria-hidden="true">
+                <span class="leader-card__initial">H</span>
+              </div>
+              <div class="leader-card__body">
+                <h3 class="leader-card__name">HARUKI</h3>
+                <p class="leader-card__role">Co-Founder</p>
+              </div>
+            </article>
+
+            <article class="leader-card reveal" style="--i: 2" data-spotlight>
+              <div class="leader-card__crest" aria-hidden="true">
+                <span class="leader-card__initial">K</span>
+              </div>
+              <div class="leader-card__body">
+                <h3 class="leader-card__name">KASPER</h3>
+                <p class="leader-card__role">Head Admin</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 05 // SIGNAL FOOTER -->
+    <footer id="signal" class="section signal">
+      <div class="container">
+        <div class="section-divider" aria-hidden="true">
+          <svg class="icon icon--star">
+            <use href="#icon-star" />
+          </svg>
+        </div>
+
+        <div class="section-head reveal">
+          <p class="section-eyebrow">05 // SIGNAL</p>
+          <h2 class="section-title">Open Channel</h2>
+        </div>
+
+        <div class="signal-list">
+          <button
+            type="button"
+            class="signal-row"
+            data-copy="@rexn0ir"
+            aria-label="Copy Discord Direct handle @rexn0ir"
+          >
+            <span class="signal-row__label">Discord Direct</span>
+            <span class="signal-row__value">@rexn0ir</span>
+            <span class="signal-row__icon" aria-hidden="true">
+              <svg class="icon icon--copy">
+                <use href="#icon-copy" />
+              </svg>
+              <svg class="icon icon--check">
+                <use href="#icon-check" />
+              </svg>
+            </span>
+          </button>
+
+          <a
+            class="signal-row"
+            href="https://discord.gg/DVBGTy8NtD"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="signal-row__label">Discord Server</span>
+            <span class="signal-row__value">discord.gg/DVBGTy8NtD</span>
+            <span class="signal-row__icon" aria-hidden="true">
+              <svg class="icon">
+                <use href="#icon-arrow-up-right" />
+              </svg>
+            </span>
+          </a>
+
+          <a
+            class="signal-row"
+            href="https://nocterra-teal.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="signal-row__label">NOCTERRA Website</span>
+            <span class="signal-row__value">nocterra-teal.vercel.app</span>
+            <span class="signal-row__icon" aria-hidden="true">
+              <svg class="icon">
+                <use href="#icon-arrow-up-right" />
+              </svg>
+            </span>
+          </a>
+
+          <a
+            class="signal-row"
+            href="https://www.instagram.com/rexn0ir"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="signal-row__label">Instagram</span>
+            <span class="signal-row__value">@rexn0ir</span>
+            <span class="signal-row__icon" aria-hidden="true">
+              <svg class="icon">
+                <use href="#icon-arrow-up-right" />
+              </svg>
+            </span>
+          </a>
+
+          <a
+            class="signal-row"
+            href="https://github.com/AMAR12324Q34556"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="signal-row__label">GitHub</span>
+            <span class="signal-row__value">AMAR12324Q34556</span>
+            <span class="signal-row__icon" aria-hidden="true">
+              <svg class="icon">
+                <use href="#icon-arrow-up-right" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2026 REX (@rexn0ir) · Built for Eternal Night</p>
+          <button
+            id="back-to-top"
+            class="back-to-top"
+            type="button"
+            aria-label="Back to top"
+          >
+            <svg class="back-to-top__ring" viewBox="0 0 52 52" aria-hidden="true">
+              <circle class="back-to-top__track" cx="26" cy="26" r="22" />
+              <circle class="back-to-top__progress" cx="26" cy="26" r="22" />
+            </svg>
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-arrow-up" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Copy Confirmation Toast -->
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+    <!-- Custom Reticle Cursor -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+  </body>
+</html>
