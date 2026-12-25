@@ -1,14 +1,12 @@
 /**
- * Single source of truth for REX (@rexn0ir) portfolio content.
- * Verified facts only — edit values here to update site data cleanly.
+ * Single source of truth for REX (@rexn0ir) portfolio data.
+ * Only verified public facts are stored here.
  */
 
 export const PROFILE = {
   name: 'REX',
   handle: '@rexn0ir',
-  role: 'OWNER // NOCTERRA',
-  tagline: 'The Land of Eternal Night',
-  quote: 'Same Server, Bigger Dreams.',
+  role: 'Owner of Nocterra',
   founded: '2025',
 };
 
@@ -17,6 +15,7 @@ export const SOCIAL_LINKS = {
   discordInviteCode: 'DVBGTy8NtD',
   discordInviteUrl: 'https://discord.gg/DVBGTy8NtD',
   nocterraUrl: 'https://nocterra-teal.vercel.app/',
+  instagramHandle: '@_4.m.a.r_',
   instagramUrl: 'https://www.instagram.com/_4.m.a.r_',
   githubUser: 'AMAR12324Q34556',
   githubUrl: 'https://github.com/AMAR12324Q34556',
@@ -25,12 +24,7 @@ export const SOCIAL_LINKS = {
 export const NOCTERRA_SNAPSHOT = {
   members: 22,
   online: 17,
-  pillars: ['Gaming', 'Friendships', 'Voice Chat', 'Events'],
-  mottos: [
-    'Play + Chat + Vibe',
-    'Good People + Great Vibes + Stronger Together',
-    'Different People + Same Sky',
-  ],
+  activities: ['Gaming', 'Friendships', 'Voice Chat', 'Events'],
   games: [
     'Free Fire',
     'Valorant',
@@ -50,33 +44,14 @@ export const FEATURED_PROJECT = {
   stack: ['HTML', 'CSS', 'JavaScript'],
   primaryLanguage: 'CSS',
   pushedLabel: 'Dec 2026',
-  features: [
-    'Custom AI Boot Loader',
-    'JARVIS-Inspired HUD',
-    'Custom Cursor',
-    'Gaming Universe Showcase',
-    'Admin Roster',
-  ],
 };
 
 /**
- * SKILLS_DATA — Optional Loadout Slot
- *
- * Add your skills here anytime in 10 seconds — no HTML or CSS edits needed.
- * Leaving this array empty renders the intentional [COMING SOON // TRANSMITTING]
- * radar standby module.
- *
- * Each entry supports:
- *   - category {string}  Section label (e.g. 'Core', 'Frontend', 'Tools', 'Gaming')
- *   - name     {string}  Skill or tool name (e.g. 'HTML & CSS')
- *   - tag      {string}  Short HUD badge (e.g. 'UI', 'WEB', 'OPS')
- *   - level    {string}  Status or proficiency label (e.g. 'Active', 'Learning', '85%')
- *
- * Example:
+ * Add Rex's skills here when ready:
  * export const SKILLS_DATA = [
- *   { category: 'Core', name: 'HTML & CSS', tag: 'UI', level: 'Active' },
- *   { category: 'Core', name: 'JavaScript', tag: 'ES6', level: 'Active' },
- *   { category: 'Community', name: 'Discord Architecture', tag: 'OPS', level: 'Active' },
+ *   { category: 'Web', name: 'HTML & CSS', detail: 'Responsive layouts' },
+ *   { category: 'Community', name: 'Discord Administration', detail: 'Server setup & moderation' },
  * ];
+ * When left empty, the Skills section displays an honest draft note.
  */
 export const SKILLS_DATA = [];
