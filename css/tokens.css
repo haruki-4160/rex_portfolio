@@ -1,103 +1,51 @@
-/* ==========================================================================
-   REX (@rexn0ir) — Design Tokens
-   Obsidian-Crimson × NOCTERRA Visual System (WCAG AA Verified)
-   ========================================================================== */
-
+/* REX × NOCTERRA Eclipse Alliance Tokens — Crimson + Champagne Gold on Obsidian */
 :root {
-  color-scheme: dark;
+  /* Obsidian Surfaces */
+  --bg: #070708;
+  --surface: rgba(18, 12, 14, 0.72);
+  --surface-solid: #0f0b0d;
+  --surface-elev: rgba(28, 16, 20, 0.65);
 
-  /* Surfaces (Obsidian -> Blood-Velvet elevation) */
-  --bg-void: #080808;
-  --bg-surface: #0e0a0b;
-  --bg-elevated: #160c0f;
-  --bg-crimson-dk: #241014;
-  --glass-bg: rgba(14, 10, 11, 0.78);
-  --glass-bg-strong: rgba(11, 8, 9, 0.92);
-  --glass-blur: 14px;
+  /* Crisp Borders */
+  --line: rgba(242, 218, 218, 0.09);
+  --line-strong: rgba(242, 218, 218, 0.18);
+  --line-crimson: rgba(224, 75, 88, 0.34);
+  --line-gold: rgba(220, 199, 165, 0.32);
 
-  /* Borders & Hairlines */
-  --border-subtle: rgba(242, 218, 218, 0.08);
-  --border-muted: rgba(242, 218, 218, 0.14);
-  --border-blood: rgba(224, 75, 88, 0.28);
-  --border-blood-soft: rgba(224, 75, 88, 0.18);
-  --border-glow: rgba(224, 75, 88, 0.62);
+  /* Dual Eclipse Accents (from Nocterra partners.css) */
+  --crimson: #e04b58;
+  --crimson-deep: #8e2638;
+  --crimson-hot: #ff6e7a;
+  --gold: #dcc7a5;
+  --gold-soft: #fff1dc;
 
-  /* Brand Crimson Accents
-     NOTE: --crimson-core (#8E2638) is FILL / DECORATIVE ONLY (2.37:1 on #080808).
-     Never use it as text color on dark backgrounds. */
-  --crimson-deep: #6e1b29;
-  --crimson-core: #8e2638;
-  --crimson-edge: #e04b58;
-  --crimson-hot: #ff6b77;
-
-  /* Live presence indicator (tuned emerald for instant status recognition) */
-  --status-online: #3dd68c;
-
-  /* Warm Bone-Blush Ink (matches rex.png warm highlights) */
-  --ink-primary: #f2dada; /* 15.08:1 on #080808 (AAA) */
-  --ink-body: #d4c2c2;    /* 11.73:1 on #080808 (AAA) */
-  --ink-muted: #a69092;   /*  6.70:1 on #080808 (AA+) */
-  --ink-subtle: #8f7a7c;  /*  5.00:1 on #080808 (AA floor — do not go dimmer) */
-
-  /* Warm Portrait Rim & Atmospheric Glows (derived from rex.png + nocterra) */
-  --warm-taupe: rgba(154, 140, 130, 0.14);
-  --warm-amber-haze: rgba(176, 146, 126, 0.09);
-  --ember-glow: radial-gradient(
-    circle,
-    rgba(224, 75, 88, 0.26) 0%,
-    rgba(142, 38, 56, 0.1) 42%,
-    transparent 72%
-  );
-  --crimson-wash: linear-gradient(
-    135deg,
-    rgba(224, 75, 88, 0.12) 0%,
-    rgba(142, 38, 56, 0.03) 50%,
-    transparent 100%
-  );
+  /* Ink (WCAG AA+) */
+  --ink: #f5ebeb;
+  --ink-body: #d6c5c5;
+  --ink-muted: #a69696;
 
   /* Typography */
-  --font-display: 'Orbitron', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-hud: 'Orbitron', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Type Scale */
-  --text-xs: 0.72rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.96875rem;
-  --text-md: 1.0625rem;
-  --text-lg: clamp(1.125rem, 1.8vw, 1.375rem);
-  --text-h2: clamp(1.75rem, 3.6vw, 2.75rem);
-  --text-h3: clamp(1.25rem, 2.2vw, 1.65rem);
-  --text-hero: clamp(3.35rem, 14vw, 7.25rem);
-
-  /* Spacing & Layout */
-  --gutter: clamp(1rem, 3.5vw, 2.5rem);
-  --container-max: 1200px;
+  /* Layout */
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
   --header-h: 68px;
-  --section-py: clamp(4.25rem, 8.5vw, 7.5rem);
 
-  /* Radii */
-  --r-xs: 2px;
-  --r-sm: 6px;
-  --r-md: 12px;
-  --r-lg: 18px;
-  --r-full: 9999px;
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Motion Curves */
-  --ease-eclipse: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-hud: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast: 180ms;
-  --t-base: 320ms;
-  --t-slow: 640ms;
-
-  /* Z-Index Ladder */
-  --z-canvas: 0;
-  --z-content: 1;
-  --z-hero-overlay: 20;
+  /* Layers */
+  --z-cosmos: 0;
+  --z-main: 1;
   --z-header: 50;
-  --z-progress: 60;
-  --z-toast: 75;
-  --z-drawer: 80;
-  --z-cursor: 90;
-  --z-preloader: 100;
+  --z-drawer: 70;
+  --z-toast: 85;
+  --z-cursor: 95;
+  --z-intro: 100;
 }
