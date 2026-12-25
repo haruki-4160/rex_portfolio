@@ -348,10 +348,8 @@
 
   /* Custom Crimson Reticle Cursor — ONLY active when JS sets html.has-custom-cursor */
   html.has-custom-cursor,
-  html.has-custom-cursor a,
-  html.has-custom-cursor button,
-  html.has-custom-cursor [role='button'] {
-    cursor: none;
+  html.has-custom-cursor * {
+    cursor: none !important;
   }
 
   html.has-custom-cursor .cursor-dot,
@@ -367,6 +365,7 @@
     border-radius: var(--r-full);
     background: var(--crimson-hot);
     box-shadow: 0 0 10px rgba(255, 107, 119, 0.85);
+    transform-origin: center;
     transition:
       scale var(--t-fast) var(--ease-hud),
       opacity var(--t-fast) var(--ease-hud);
@@ -379,6 +378,7 @@
     margin-top: -16px;
     border-radius: var(--r-full);
     border: 1px solid rgba(224, 75, 88, 0.65);
+    transform-origin: center;
     transition:
       scale 220ms var(--ease-hud),
       border-color var(--t-fast) var(--ease-hud),
@@ -386,10 +386,14 @@
       opacity var(--t-fast) var(--ease-hud);
   }
 
+  .cursor-dot.is-hovering {
+    scale: 0.7;
+  }
+
   .cursor-ring.is-hovering {
     border-color: var(--crimson-hot);
     background: rgba(224, 75, 88, 0.12);
-    scale: 1.65;
+    scale: 1.55;
   }
 
   .cursor-ring.is-copy {
@@ -404,7 +408,7 @@
   }
 
   .cursor-dot.is-clicking {
-    scale: 1.6;
+    scale: 1.5;
   }
 }
 

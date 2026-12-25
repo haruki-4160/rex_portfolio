@@ -390,15 +390,15 @@ function initCustomCursor() {
     ringX += dx * 0.18;
     ringY += dy * 0.18;
 
-    dot.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0)`;
-    ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+    dot.style.translate = `${targetX.toFixed(1)}px ${targetY.toFixed(1)}px`;
+    ring.style.translate = `${ringX.toFixed(1)}px ${ringY.toFixed(1)}px`;
 
     if (Math.abs(dx) > 0.08 || Math.abs(dy) > 0.08) {
       rafId = window.requestAnimationFrame(tick);
     } else {
       ringX = targetX;
       ringY = targetY;
-      ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+      ring.style.translate = `${ringX.toFixed(1)}px ${ringY.toFixed(1)}px`;
       rafId = 0;
     }
   };

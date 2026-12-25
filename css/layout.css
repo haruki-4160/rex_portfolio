@@ -1692,8 +1692,8 @@ body.drawer-open .site-header {
   left: 0;
   z-index: var(--z-cursor);
   pointer-events: none;
-  transform: translate3d(-100px, -100px, 0);
-  will-change: transform;
+  translate: -100px -100px;
+  will-change: translate, scale;
 }
 
 /* --------------------------------------------------------------------------
