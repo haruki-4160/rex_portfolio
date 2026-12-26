@@ -2,7 +2,7 @@
  * Unique Scroll-Direction & Reveal Choreography (60fps compositor-only)
  * - Directional reveals: up / left / right / curtain / iris / line
  * - Scroll-direction reactive header (slides away on deep scroll down, returns on scroll up)
- * - Opposite-direction scroll-scrubbed horizontal game rails
+ * - Opposite-direction idle + scroll-controlled horizontal game rails
  * - Subtle starfield & portrait parallax
  * - Fixed desktop custom cursor (style.translate keeps ring dead-center on buttons!)
  * - Magnetic buttons & subtle 3D project tilt
@@ -123,7 +123,6 @@ function initScrollChoreography(reduced) {
   const header = document.getElementById('site-header');
   const progressBar = document.querySelector('.scroll-progress');
   const stars = document.querySelector('.cosmos__stars');
-  const rails = Array.from(document.querySelectorAll('[data-scroll-rail]'));
   const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
     el,
     speed: parseFloat(el.getAttribute('data-parallax')) || 0.08,
@@ -178,15 +177,6 @@ function initScrollChoreography(reduced) {
         offset = clamp((vh / 2 - center) * item.speed, -26, 26);
       }
       item.el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
-    });
-
-    // 5. Opposite-direction scroll-scrubbed horizontal game rails
-    rails.forEach((rail) => {
-      const dir = parseFloat(rail.getAttribute('data-scroll-rail')) || 1;
-      const rect = rail.parentElement.getBoundingClientRect();
-      const progress = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
-      const shift = dir < 0 ? -progress * 260 : -260 + progress * 260;
-      rail.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
     });
   };
 
@@ -296,12 +286,116 @@ function initPointerFX() {
   });
 }
 
+function initGameRails(reduced) {
+  const viewport = document.querySelector('.rail-viewport');
+  const tracks = Array.from(document.querySelectorAll('[data-scroll-rail]'));
+  if (!viewport || !tracks.length || reduced) return;
+
+  const IDLE_SPEED = 32; // px/sec gentle continuous drift
+  const SCROLL_FACTOR = 0.42; // px rail travel per px scrolled
+
+  const state = tracks.map((el) => {
+    const halfCount = Math.floor(el.children.length / 2);
+    // Ensure enough width for ultrawide screens (4K+)
+    if (halfCount > 0 && el.scrollWidth < window.innerWidth * 2.5) {
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < halfCount; i += 1) {
+        frag.appendChild(el.children[i].cloneNode(true));
+      }
+      el.appendChild(frag);
+    }
+    return {
+      el,
+      dir: parseFloat(el.getAttribute('data-scroll-rail')) || 1,
+      halfCount,
+      loopWidth: 0,
+      idleOffset: 0,
+    };
+  });
+
+  const measure = () => {
+    state.forEach((item) => {
+      const { el, halfCount } = item;
+      if (halfCount > 0 && el.children[halfCount]) {
+        item.loopWidth = el.children[halfCount].offsetLeft - el.children[0].offsetLeft;
+      } else {
+        item.loopWidth = el.scrollWidth / 2;
+      }
+    });
+  };
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measure);
+  }
+
+  let scrollCurrent = window.scrollY * SCROLL_FACTOR;
+  let lastTime = performance.now();
+  let rafId = 0;
+  let isVisible = true;
+
+  const renderFrame = (now) => {
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    const scrollTarget = window.scrollY * SCROLL_FACTOR;
+    scrollCurrent += (scrollTarget - scrollCurrent) * (1 - Math.exp(-10 * dt));
+
+    state.forEach((item) => {
+      if (!item.loopWidth) return;
+      item.idleOffset = (item.idleOffset + item.dir * IDLE_SPEED * dt) % item.loopWidth;
+      const rawX = item.idleOffset + item.dir * scrollCurrent;
+      const x = ((rawX % item.loopWidth) - item.loopWidth) % item.loopWidth;
+      item.el.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+    });
+
+    if (isVisible && !document.hidden) {
+      rafId = window.requestAnimationFrame(renderFrame);
+    } else {
+      rafId = 0;
+    }
+  };
+
+  const start = () => {
+    if (rafId || !isVisible || document.hidden) return;
+    lastTime = performance.now();
+    rafId = window.requestAnimationFrame(renderFrame);
+  };
+
+  const stop = () => {
+    if (!rafId) return;
+    window.cancelAnimationFrame(rafId);
+    rafId = 0;
+  };
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible) start();
+        else stop();
+      },
+      { rootMargin: '200px 0px' }
+    );
+    io.observe(viewport);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  start();
+}
+
 export function initMotion() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   initDirectionalReveals(reduced);
   initScrollChoreography(reduced);
+  initGameRails(reduced);
   if (finePointer && !reduced) {
     initSmoothWheelScroll();
     initPointerFX();

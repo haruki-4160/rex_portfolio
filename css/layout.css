@@ -763,14 +763,89 @@ body.drawer-open .site-header {
   border-color: var(--gold-soft);
 }
 
-/* Metrics Panel (Clean Open Glass, zero box soup) */
+/* Nocterra Server Card — Liquid Glass Tile */
 .metrics-panel {
-  border-top: 1px solid var(--line-gold);
-  border-bottom: 1px solid var(--line);
-  padding-block: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.6rem, 3.5vw, 2.35rem);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 241, 220, 0.085) 0%,
+    rgba(224, 75, 88, 0.065) 42%,
+    rgba(14, 10, 12, 0.56) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 241, 220, 0.17);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 241, 220, 0.28),
+    inset 0 -1px 0 rgba(224, 75, 88, 0.18),
+    inset 1px 0 0 rgba(255, 241, 220, 0.09);
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
+  transition:
+    border-color 300ms var(--ease),
+    box-shadow 300ms var(--ease),
+    transform 300ms var(--ease);
+}
+
+.metrics-panel::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  background: radial-gradient(
+    ellipse 55% 40% at 18% 12%,
+    rgba(255, 241, 220, 0.14) 0%,
+    rgba(224, 75, 88, 0.06) 35%,
+    transparent 70%
+  );
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition: transform 550ms var(--ease), opacity 350ms var(--ease);
+}
+
+.metrics-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 241, 220, 0.35) 0%,
+    rgba(220, 199, 165, 0.12) 32%,
+    transparent 60%,
+    rgba(224, 75, 88, 0.24) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.metrics-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .metrics-panel:hover {
+    border-color: rgba(255, 241, 220, 0.28);
+    box-shadow:
+      0 28px 64px rgba(0, 0, 0, 0.62),
+      0 0 36px rgba(224, 75, 88, 0.12),
+      inset 0 1px 0 rgba(255, 241, 220, 0.36),
+      inset 0 -1px 0 rgba(224, 75, 88, 0.24);
+  }
+
+  .metrics-panel:hover::before {
+    transform: translate3d(6%, 4%, 0);
+  }
 }
 
 .metrics-top {
@@ -812,7 +887,7 @@ body.drawer-open .site-header {
   grid-template-columns: repeat(2, 1fr);
   gap: 0.85rem 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(255, 241, 220, 0.12);
 }
 
 .pillar-list li {
