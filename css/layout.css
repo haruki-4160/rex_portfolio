@@ -117,79 +117,123 @@ html.intro-skip .intro {
 }
 
 /* --------------------------------------------------------------------------
-   Scroll-Direction Reactive Header & Drawer
+   Apple-Style Floating Liquid-Glass Pill Header & Drawer
    -------------------------------------------------------------------------- */
 .site-header {
   position: fixed;
-  top: 0;
+  top: clamp(0.75rem, 2vw, 1.1rem);
   left: 0;
   right: 0;
   z-index: var(--z-header);
-  transition:
-    transform 360ms var(--ease),
-    background-color 260ms var(--ease),
-    border-color 260ms var(--ease);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+  transition: transform 380ms var(--ease);
 }
 
 .site-header.is-hidden-dir {
-  transform: translate3d(0, -100%, 0);
+  transform: translate3d(0, -145%, 0);
 }
 
-.site-header.is-scrolled {
-  background: rgba(7, 7, 8, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+.site-header__bar {
+  pointer-events: auto;
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  min-height: 54px;
+  padding: 0.38rem 0.45rem 0.38rem 1.05rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 241, 220, 0.09) 0%,
+    rgba(224, 75, 88, 0.055) 45%,
+    rgba(12, 9, 11, 0.78) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 241, 220, 0.16);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 241, 220, 0.28),
+    inset 0 -1px 0 rgba(224, 75, 88, 0.18);
+  transition:
+    background 260ms var(--ease),
+    border-color 260ms var(--ease),
+    box-shadow 260ms var(--ease),
+    padding 260ms var(--ease);
+}
+
+.site-header.is-scrolled .site-header__bar {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 241, 220, 0.11) 0%,
+    rgba(224, 75, 88, 0.075) 45%,
+    rgba(10, 8, 10, 0.88) 100%
+  );
+  border-color: rgba(255, 241, 220, 0.24);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(224, 75, 88, 0.12),
+    inset 0 1px 0 rgba(255, 241, 220, 0.34),
+    inset 0 -1px 0 rgba(224, 75, 88, 0.24);
+}
+
+@media (min-width: 768px) {
+  .site-header__bar {
+    width: fit-content;
+    max-width: min(100%, var(--container));
+    padding: 0.38rem 0.5rem 0.38rem 1.15rem;
+    gap: 1.15rem;
+  }
 }
 
 body.drawer-open .site-header {
   transform: translate3d(0, 0, 0);
-  background: transparent;
-  border-bottom-color: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   z-index: calc(var(--z-drawer) + 1);
 }
 
-.site-header__bar {
-  width: min(100% - (var(--gutter) * 2), var(--container));
-  margin-inline: auto;
-  height: var(--header-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+body.drawer-open .site-header__bar {
+  background: rgba(14, 10, 12, 0.72);
+  border-color: rgba(255, 241, 220, 0.18);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .scroll-progress {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
+  width: min(160px, 42vw);
   height: 2px;
+  margin-top: 6px;
+  border-radius: 999px;
   background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 100%);
-  transform-origin: left center;
+  transform-origin: center center;
   transform: scaleX(var(--progress, 0));
+  opacity: 0.75;
   will-change: transform;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  min-height: 44px;
-  padding-right: 0.5rem;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding-right: 0.35rem;
 }
 
 .brand__star {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   color: var(--crimson);
 }
 
 .brand__text {
   font-family: var(--font-hud);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   color: var(--ink);
@@ -198,69 +242,77 @@ body.drawer-open .site-header {
 .site-nav {
   display: none;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgba(7, 7, 8, 0.42);
+  border: 1px solid rgba(255, 241, 220, 0.08);
 }
 
 .site-nav__link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding-inline: 0.9rem;
+  height: 34px;
+  padding-inline: 0.95rem;
+  border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  transition: color 200ms var(--ease);
+  border: 1px solid transparent;
+  transition:
+    color 200ms var(--ease),
+    background-color 220ms var(--ease),
+    border-color 220ms var(--ease);
 }
 
-.site-nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0.9rem;
-  right: 0.9rem;
-  bottom: 10px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--crimson), var(--gold));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 260ms var(--ease);
+.site-nav__link:hover {
+  color: var(--ink);
+  background: rgba(255, 241, 220, 0.06);
 }
 
-.site-nav__link:hover,
 .site-nav__link.is-active {
   color: var(--gold-soft);
-}
-
-.site-nav__link.is-active::after {
-  transform: scaleX(1);
+  background: linear-gradient(
+    135deg,
+    rgba(224, 75, 88, 0.24) 0%,
+    rgba(220, 199, 165, 0.14) 100%
+  );
+  border-color: rgba(255, 241, 220, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 241, 220, 0.24);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .handle-chip {
   display: none;
   align-items: center;
   gap: 0.45rem;
-  min-height: 38px;
+  height: 38px;
   padding: 0 0.95rem;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: rgba(15, 11, 13, 0.5);
+  border: 1px solid rgba(255, 241, 220, 0.16);
+  background: rgba(255, 241, 220, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 241, 220, 0.18);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   color: var(--ink-body);
-  transition: border-color 200ms var(--ease), color 200ms var(--ease);
+  transition:
+    border-color 200ms var(--ease),
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
 }
 
 .handle-chip:hover {
   border-color: var(--gold);
+  background: rgba(220, 199, 165, 0.12);
   color: var(--gold-soft);
 }
 
