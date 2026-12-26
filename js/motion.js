@@ -196,6 +196,39 @@ function initPointerFX() {
   const ring = document.querySelector('.cursor-ring');
   if (!dot || !ring) return;
 
+  // Pre-allocated particle pool (zero GC / DOM churn)
+  const POOL_SIZE = 16;
+  const particles = Array.from({ length: POOL_SIZE }, (_, i) => {
+    const p = document.createElement('span');
+    p.className = i % 3 === 0 ? 'cursor-particle is-gold' : 'cursor-particle';
+    p.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(p);
+    return p;
+  });
+  let poolIdx = 0;
+  let lastSpawn = 0;
+  let lastPx = -100;
+  let lastPy = -100;
+
+  const spawnParticle = (x, y) => {
+    const now = performance.now();
+    if (now - lastSpawn < 28) return;
+    if (Math.hypot(x - lastPx, y - lastPy) < 4) return;
+    lastSpawn = now;
+    lastPx = x;
+    lastPy = y;
+
+    const p = particles[poolIdx];
+    poolIdx = (poolIdx + 1) % POOL_SIZE;
+    p.classList.remove('is-active');
+    p.style.setProperty('--px', `${x.toFixed(1)}px`);
+    p.style.setProperty('--py', `${y.toFixed(1)}px`);
+    p.style.setProperty('--dx', `${(Math.random() * 18 - 9).toFixed(1)}px`);
+    p.style.setProperty('--dy', `${(Math.random() * 18 - 6).toFixed(1)}px`);
+    void p.offsetWidth;
+    p.classList.add('is-active');
+  };
+
   let active = false;
   let tx = -100;
   let ty = -100;
@@ -206,9 +239,8 @@ function initPointerFX() {
   const tick = () => {
     const dx = tx - rx;
     const dy = ty - ry;
-    rx += dx * 0.2;
-    ry += dy * 0.2;
-    dot.style.translate = `${tx.toFixed(1)}px ${ty.toFixed(1)}px`;
+    rx += dx * 0.24;
+    ry += dy * 0.24;
     ring.style.translate = `${rx.toFixed(1)}px ${ry.toFixed(1)}px`;
 
     if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
@@ -227,12 +259,15 @@ function initPointerFX() {
       if (e.pointerType === 'touch') return;
       tx = e.clientX;
       ty = e.clientY;
+      dot.style.translate = `${tx.toFixed(1)}px ${ty.toFixed(1)}px`;
       if (!active) {
         active = true;
         rx = tx;
         ry = ty;
+        ring.style.translate = `${rx.toFixed(1)}px ${ry.toFixed(1)}px`;
         document.documentElement.classList.add('has-custom-cursor');
       }
+      spawnParticle(tx, ty);
       const target = e.target instanceof Element ? e.target : null;
       const isCopy = Boolean(target && target.closest('[data-copy]'));
       const isInteractive = Boolean(target && target.closest('a, button, [data-magnetic]'));

@@ -1227,7 +1227,7 @@ body.drawer-open .site-header__bar {
   background: rgba(220, 199, 165, 0.1);
 }
 
-/* PFP Zoom Lightbox */
+/* PFP Zoom Lightbox (zero full-screen blur = 60/120fps) */
 .pfp-lightbox {
   position: fixed;
   inset: 0;
@@ -1235,16 +1235,20 @@ body.drawer-open .site-header__bar {
   display: grid;
   place-items: center;
   padding: var(--gutter);
-  background: rgba(7, 7, 8, 0.88);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(24, 11, 15, 0.92) 0%,
+    rgba(7, 7, 8, 0.97) 75%
+  );
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 260ms var(--ease);
+  transition: opacity 220ms var(--ease), visibility 220ms var(--ease);
 }
 
 .pfp-lightbox.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -1299,7 +1303,43 @@ body.drawer-open .site-header__bar {
   letter-spacing: 0.16em;
 }
 
-/* Custom Reticle Cursor (Desktop fine-pointer only; fixed translate centering!) */
+/* Custom Reticle Cursor & Particle Trail (Desktop fine-pointer only) */
+.cursor-particle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 8px rgba(224, 75, 88, 0.75);
+  z-index: calc(var(--z-cursor) - 1);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cursor-particle.is-gold {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(220, 199, 165, 0.7);
+}
+
+.cursor-particle.is-active {
+  animation: cursorParticleFade 520ms var(--ease) forwards;
+}
+
+@keyframes cursorParticleFade {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(var(--px), var(--py), 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--px) + var(--dx)), calc(var(--py) + var(--dy)), 0) scale(0.15);
+  }
+}
 .cursor-dot,
 .cursor-ring {
   display: none;
