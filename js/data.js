@@ -10,6 +10,7 @@ export const PROFILE = {
 };
 
 export const SOCIAL_LINKS = {
+  discordUserId: '1399416268389482537',
   discordHandle: '@rexn0ir',
   discordInviteCode: 'DVBGTy8NtD',
   discordInviteUrl: 'https://discord.gg/DVBGTy8NtD',

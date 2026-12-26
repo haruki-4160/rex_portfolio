@@ -47,6 +47,68 @@ async function loadDiscord() {
   }
   if (badge) badge.classList.add('is-live');
   if (text) text.textContent = 'Live Online';
+
+  // Enrich Discord profile card avatar from invite inviter if available
+  const avatarEl = document.getElementById('discord-user-avatar');
+  if (avatarEl && data.inviter && data.inviter.id && data.inviter.avatar && !avatarEl.dataset.lanyard) {
+    const ext = data.inviter.avatar.startsWith('a_') ? 'gif' : 'png';
+    const url = `https://cdn.discordapp.com/avatars/${encodeURIComponent(data.inviter.id)}/${encodeURIComponent(data.inviter.avatar)}.${ext}?size=128`;
+    if (isSafeHttps(url)) avatarEl.src = url;
+  }
+}
+
+async function loadDiscordUser() {
+  const dot = document.getElementById('discord-user-dot');
+  const statusEl = document.getElementById('discord-user-status');
+  const activityEl = document.getElementById('discord-user-activity');
+  const avatarEl = document.getElementById('discord-user-avatar');
+  const nameEl = document.getElementById('discord-user-name');
+  if (!dot || !statusEl || !activityEl || !SOCIAL_LINKS.discordUserId) return;
+
+  const res = await fetchJson(
+    `https://api.lanyard.rest/v1/users/${encodeURIComponent(SOCIAL_LINKS.discordUserId)}`
+  );
+  if (!res || !res.success || !res.data) return;
+
+  const d = res.data;
+  const status = ['online', 'idle', 'dnd', 'offline'].includes(d.discord_status)
+    ? d.discord_status
+    : 'offline';
+  const labels = { online: 'ONLINE', idle: 'IDLE', dnd: 'DND', offline: 'OFFLINE' };
+
+  dot.setAttribute('data-status', status);
+  statusEl.setAttribute('data-status', status);
+  statusEl.textContent = labels[status];
+
+  if (d.discord_user) {
+    if (nameEl && (d.discord_user.global_name || d.discord_user.username)) {
+      nameEl.textContent = String(d.discord_user.global_name || d.discord_user.username);
+    }
+    if (avatarEl && d.discord_user.id && d.discord_user.avatar) {
+      const ext = d.discord_user.avatar.startsWith('a_') ? 'gif' : 'png';
+      const url = `https://cdn.discordapp.com/avatars/${encodeURIComponent(d.discord_user.id)}/${encodeURIComponent(d.discord_user.avatar)}.${ext}?size=128`;
+      if (isSafeHttps(url)) {
+        avatarEl.src = url;
+        avatarEl.dataset.lanyard = '1';
+      }
+    }
+  }
+
+  // Pick richest live activity: Spotify -> Playing -> Custom Status -> fallback
+  const activities = Array.isArray(d.activities) ? d.activities : [];
+  if (d.listening_to_spotify && d.spotify && d.spotify.song) {
+    activityEl.textContent = `Listening to ${d.spotify.song} — ${d.spotify.artist || 'Spotify'}`;
+  } else {
+    const game = activities.find((a) => a && a.type === 0 && a.name);
+    const custom = activities.find((a) => a && a.type === 4 && a.state);
+    if (game) {
+      activityEl.textContent = game.details ? `Playing ${game.name} · ${game.details}` : `Playing ${game.name}`;
+    } else if (custom) {
+      activityEl.textContent = String(custom.state);
+    } else {
+      activityEl.textContent = status === 'offline' ? 'Currently offline · Nocterra' : 'Active on Discord · Nocterra';
+    }
+  }
 }
 
 async function loadRepos() {
@@ -152,11 +214,13 @@ async function loadRepos() {
 
 export function initLiveData() {
   const REFRESH_MS = 5 * 60 * 1000; // polite 5-min occasional refresh
+  const STATUS_MS = 30 * 1000; // 30s live Discord presence refresh
   let lastRun = 0;
 
   const run = () => {
     lastRun = Date.now();
     loadDiscord();
+    loadDiscordUser();
     loadRepos();
   };
 
@@ -167,14 +231,19 @@ export function initLiveData() {
   }
 
   window.setInterval(() => {
+    if (!document.hidden) loadDiscordUser();
+  }, STATUS_MS);
+
+  window.setInterval(() => {
     if (!document.hidden && Date.now() - lastRun >= REFRESH_MS) {
       run();
     }
   }, REFRESH_MS);
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && Date.now() - lastRun >= REFRESH_MS) {
-      run();
+    if (!document.hidden) {
+      loadDiscordUser();
+      if (Date.now() - lastRun >= REFRESH_MS) run();
     }
   });
 }
