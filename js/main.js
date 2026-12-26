@@ -117,18 +117,19 @@ async function copyString(val) {
   }
 }
 
+let toastTimer = 0;
+
+function showToast(msg) {
+  const toast = document.getElementById('copy-toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('is-visible');
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2200);
+}
+
 function initCopy() {
   const btns = document.querySelectorAll('[data-copy]');
-  const toast = document.getElementById('copy-toast');
-  let toastTimer = 0;
-
-  const showToast = (msg) => {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('is-visible');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2200);
-  };
 
   btns.forEach((btn) => {
     let resetTimer = 0;
@@ -194,11 +195,55 @@ function renderSkills() {
   if (grid.children.length > 0) host.replaceChildren(grid);
 }
 
+function initInspectGuard() {
+  const quips = [
+    'Nice try — Nocterra eyes are watching.',
+    'Inspect mode? Rex says not today.',
+    'Nothing to steal here, just good vibes.',
+    'Curiosity is cool, but this realm is locked.',
+    'Hands off the source — join Nocterra instead.',
+  ];
+  let idx = 0;
+  const warn = () => {
+    showToast(quips[idx % quips.length]);
+    idx += 1;
+  };
+
+  document.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    warn();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const key = e.key.toUpperCase();
+    const mod = e.ctrlKey || e.metaKey;
+    const isDevTools =
+      e.key === 'F12' ||
+      (mod && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+      (mod && e.altKey && ['I', 'J', 'C', 'U'].includes(key)) ||
+      (mod && key === 'U');
+    if (isDevTools) {
+      e.preventDefault();
+      warn();
+    }
+  });
+
+  // Playful Easter egg if DevTools is opened via browser menu
+  try {
+    console.log(
+      '%c NOCTERRA // ACCESS LOGGED %c Looking under the hood? Say hi to @rexn0ir.',
+      'background:#e04b58;color:#fff;font-weight:700;padding:4px 8px;border-radius:4px 0 0 4px;',
+      'background:#120c0e;color:#dcc7a5;padding:4px 8px;border-radius:0 4px 4px 0;'
+    );
+  } catch {}
+}
+
 initIntro();
 initMobileDrawer();
 initActiveNav();
 initCopy();
 initBackToTop();
 renderSkills();
+initInspectGuard();
 initMotion();
 initLiveData();
