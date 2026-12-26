@@ -1550,6 +1550,39 @@ body.drawer-open .site-header__bar {
   letter-spacing: 0.16em;
 }
 
+/* Cursor-anchored Anti-Inspect Popup */
+.inspect-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--z-cursor) - 1);
+  pointer-events: none;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(14, 10, 12, 0.94);
+  border: 1px solid var(--line-crimson);
+  color: var(--gold-soft);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 241, 220, 0.16);
+  opacity: 0;
+  transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0) scale(0.92);
+  transition:
+    opacity 180ms var(--ease),
+    transform 220ms var(--ease-snap);
+}
+
+.inspect-popup.is-visible {
+  opacity: 1;
+  transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0) scale(1);
+}
+
 /* Custom Reticle Cursor & Particle Trail (Desktop fine-pointer only) */
 .cursor-particle {
   position: fixed;

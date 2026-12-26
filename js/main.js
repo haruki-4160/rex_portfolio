@@ -216,6 +216,7 @@ function renderSkills() {
 }
 
 function initInspectGuard() {
+  const popup = document.getElementById('inspect-popup');
   const quips = [
     'Nice try — Nocterra eyes are watching.',
     'Inspect mode? Rex says not today.',
@@ -224,14 +225,43 @@ function initInspectGuard() {
     'Hands off the source — join Nocterra instead.',
   ];
   let idx = 0;
-  const warn = () => {
-    showToast(quips[idx % quips.length]);
+  let hideTimer = 0;
+  let lastX = window.innerWidth / 2;
+  let lastY = 92;
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType === 'touch') return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    },
+    { passive: true }
+  );
+
+  const warn = (x, y) => {
+    const msg = quips[idx % quips.length];
     idx += 1;
+    if (!popup) {
+      showToast(msg);
+      return;
+    }
+    popup.textContent = msg;
+    const rect = popup.getBoundingClientRect();
+    const w = rect.width || 240;
+    const h = rect.height || 34;
+    const px = Math.max(12, Math.min(x + 16, window.innerWidth - w - 12));
+    const py = Math.max(12, Math.min(y + 16, window.innerHeight - h - 12));
+    popup.style.setProperty('--ix', `${px.toFixed(0)}px`);
+    popup.style.setProperty('--iy', `${py.toFixed(0)}px`);
+    popup.classList.add('is-visible');
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => popup.classList.remove('is-visible'), 2000);
   };
 
   document.addEventListener('contextmenu', (e) => {
     e.preventDefault();
-    warn();
+    warn(e.clientX, e.clientY);
   });
 
   document.addEventListener('keydown', (e) => {
@@ -244,7 +274,7 @@ function initInspectGuard() {
       (mod && key === 'U');
     if (isDevTools) {
       e.preventDefault();
-      warn();
+      warn(lastX, lastY);
     }
   });
 
