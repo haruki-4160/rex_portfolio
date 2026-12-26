@@ -163,36 +163,56 @@ function initBackToTop() {
   });
 }
 
-function renderSkills() {
-  if (!Array.isArray(SKILLS_DATA) || SKILLS_DATA.length === 0) return;
+export function renderSkillsList(items) {
+  if (!Array.isArray(items) || items.length === 0) return;
   const host = document.getElementById('skills-container');
   if (!host) return;
 
   const grid = document.createElement('div');
   grid.className = 'skills-grid';
-  SKILLS_DATA.forEach((item) => {
+  items.forEach((item) => {
     if (!item || !item.name) return;
     const card = document.createElement('div');
     card.className = 'skill-card';
+
+    const head = document.createElement('div');
+    head.className = 'skill-card__head';
     if (item.category) {
       const cat = document.createElement('span');
       cat.className = 'mono-label accent-gold';
       cat.textContent = String(item.category);
-      card.appendChild(cat);
+      head.appendChild(cat);
     }
+    if (item.tag || item.level) {
+      const meta = document.createElement('span');
+      meta.className = 'mono-label muted';
+      meta.textContent = String(item.tag || item.level);
+      head.appendChild(meta);
+    }
+    if (head.children.length > 0) card.appendChild(head);
+
     const name = document.createElement('h3');
     name.className = 'skill-card__name';
     name.textContent = String(item.name);
     card.appendChild(name);
-    if (item.tag || item.level) {
-      const meta = document.createElement('span');
-      meta.className = 'mono-label';
-      meta.textContent = String(item.tag || item.level);
-      card.appendChild(meta);
+
+    if (typeof item.pct === 'number' && item.pct > 0) {
+      const bar = document.createElement('div');
+      bar.className = 'skill-card__bar';
+      const fill = document.createElement('span');
+      fill.className = 'skill-card__fill';
+      fill.style.setProperty('--pct', `${Math.min(100, Math.max(4, item.pct))}%`);
+      bar.appendChild(fill);
+      card.appendChild(bar);
     }
+
     grid.appendChild(card);
   });
   if (grid.children.length > 0) host.replaceChildren(grid);
+}
+
+function renderSkills() {
+  renderSkillsList(SKILLS_DATA);
 }
 
 function initInspectGuard() {

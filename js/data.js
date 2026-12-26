@@ -45,10 +45,11 @@ export const FEATURED_PROJECT = {
 };
 
 /**
- * Add Rex's skills here anytime:
- * export const SKILLS_DATA = [
- *   { category: 'Web', name: 'HTML & CSS', tag: 'UI' },
- * ];
- * Leaving empty shows the clean standby slot.
+ * Initial snapshot from github.com/AMAR12324Q34556 (live-updated by js/live.js).
  */
-export const SKILLS_DATA = [];
+export const SKILLS_DATA = [
+  { category: 'Language', name: 'CSS', tag: '71% · Styling & HUD', pct: 71 },
+  { category: 'Language', name: 'HTML', tag: '22% · Semantic Markup', pct: 22 },
+  { category: 'Language', name: 'JavaScript', tag: '7% · Interactive UI', pct: 7 },
+  { category: 'Platform', name: 'GitHub & Vercel', tag: 'Repos · Deployment', pct: 100 },
+];

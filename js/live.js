@@ -4,6 +4,7 @@
  */
 
 import { SOCIAL_LINKS, FEATURED_PROJECT } from './data.js';
+import { renderSkillsList } from './main.js';
 
 function isSafeHttps(url) {
   try {
@@ -50,17 +51,75 @@ async function loadDiscord() {
 
 async function loadRepos() {
   const feed = document.getElementById('repo-feed');
-  if (!feed) return;
 
   const repos = await fetchJson(
-    `https://api.github.com/users/${encodeURIComponent(SOCIAL_LINKS.githubUser)}/repos?sort=pushed&per_page=6`
+    `https://api.github.com/users/${encodeURIComponent(SOCIAL_LINKS.githubUser)}/repos?sort=pushed&per_page=10`
   );
   if (!Array.isArray(repos)) return;
 
+  // Update Skills section from live GitHub languages + topics
+  const ownRepos = repos.filter((r) => r && !r.fork && typeof r.name === 'string');
+  if (ownRepos.length) {
+    const langMaps = await Promise.all(
+      ownRepos.slice(0, 5).map((r) => (isSafeHttps(r.languages_url) ? fetchJson(r.languages_url) : null))
+    );
+    const totals = new Map();
+    langMaps.forEach((map) => {
+      if (!map || typeof map !== 'object') return;
+      Object.entries(map).forEach(([lang, bytes]) => {
+        if (typeof bytes === 'number' && bytes > 0) {
+          totals.set(lang, (totals.get(lang) || 0) + bytes);
+        }
+      });
+    });
+
+    const totalBytes = Array.from(totals.values()).reduce((sum, n) => sum + n, 0);
+    if (totalBytes > 0) {
+      const liveSkills = Array.from(totals.entries())
+        .sort((a, b) => b[1] - a[1])
+        .map(([lang, bytes]) => {
+          const pct = Math.max(1, Math.round((bytes / totalBytes) * 100));
+          const kb = (bytes / 1024).toFixed(1);
+          return {
+            category: 'Language',
+            name: lang,
+            tag: `${pct}% · ${kb} KB`,
+            pct,
+          };
+        });
+
+      const topics = new Set();
+      ownRepos.forEach((r) => {
+        if (Array.isArray(r.topics)) r.topics.forEach((t) => topics.add(String(t)));
+      });
+      if (topics.size > 0) {
+        liveSkills.push({
+          category: 'Topics',
+          name: Array.from(topics).slice(0, 4).join(' / '),
+          tag: `${ownRepos.length} Repo${ownRepos.length > 1 ? 's' : ''}`,
+          pct: 100,
+        });
+      } else {
+        liveSkills.push({
+          category: 'Platform',
+          name: 'GitHub & Vercel',
+          tag: `${ownRepos.length} Public Repo${ownRepos.length > 1 ? 's' : ''}`,
+          pct: 100,
+        });
+      }
+
+      renderSkillsList(liveSkills);
+      const statusEl = document.getElementById('skills-status');
+      if (statusEl) {
+        statusEl.textContent = 'LIVE · GITHUB';
+        statusEl.classList.add('is-live');
+      }
+    }
+  }
+
+  if (!feed) return;
   const featured = FEATURED_PROJECT.name.toLowerCase();
-  const extras = repos.filter(
-    (r) => r && !r.fork && typeof r.name === 'string' && r.name.toLowerCase() !== featured
-  );
+  const extras = ownRepos.filter((r) => r.name.toLowerCase() !== featured);
   if (!extras.length) return;
 
   const frag = document.createDocumentFragment();
@@ -97,13 +156,30 @@ async function loadRepos() {
 }
 
 export function initLiveData() {
+  const REFRESH_MS = 5 * 60 * 1000; // polite 5-min occasional refresh
+  let lastRun = 0;
+
   const run = () => {
+    lastRun = Date.now();
     loadDiscord();
     loadRepos();
   };
+
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(run, { timeout: 2200 });
   } else {
     window.setTimeout(run, 500);
   }
+
+  window.setInterval(() => {
+    if (!document.hidden && Date.now() - lastRun >= REFRESH_MS) {
+      run();
+    }
+  }, REFRESH_MS);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - lastRun >= REFRESH_MS) {
+      run();
+    }
+  });
 }
