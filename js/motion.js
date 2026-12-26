@@ -120,19 +120,10 @@ function initScrollChoreography(reduced, lenis) {
       progressBar.style.setProperty('--progress', pct.toFixed(4));
     }
 
-    // 2. Scroll-direction reactive header
+    // 2. Scrolled state for pinned floating header
     if (header) {
       header.classList.toggle('is-scrolled', y > 28);
-      const delta = y - lastY;
-      if (!document.body.classList.contains('drawer-open')) {
-        if (y > 160 && delta > 6) {
-          header.classList.add('is-hidden-dir');
-        } else if (delta < -4 || y <= 160) {
-          header.classList.remove('is-hidden-dir');
-        }
-      }
     }
-    lastY = y;
 
     if (reduced) return;
 

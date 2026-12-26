@@ -130,11 +130,6 @@ html.intro-skip .intro {
   align-items: center;
   padding-inline: var(--gutter);
   pointer-events: none;
-  transition: transform 380ms var(--ease);
-}
-
-.site-header.is-hidden-dir {
-  transform: translate3d(0, -145%, 0);
 }
 
 .site-header__bar {
