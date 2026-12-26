@@ -626,7 +626,7 @@ body.drawer-open .site-header {
 }
 
 /* --------------------------------------------------------------------------
-   01 // NOCTERRA Showcase — Unified Liquid Glass Card
+   01 // NOCTERRA Showcase — Unified Liquid Glass Card (GPU-lightweight)
    -------------------------------------------------------------------------- */
 .nocterra-glass-card {
   position: relative;
@@ -635,21 +635,21 @@ body.drawer-open .site-header {
   border-radius: 24px;
   background: linear-gradient(
     135deg,
-    rgba(255, 241, 220, 0.08) 0%,
+    rgba(255, 241, 220, 0.085) 0%,
     rgba(224, 75, 88, 0.055) 42%,
-    rgba(14, 10, 12, 0.54) 100%
+    rgba(14, 10, 12, 0.72) 100%
   );
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 241, 220, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 241, 220, 0.18);
   box-shadow:
-    0 28px 64px rgba(0, 0, 0, 0.58),
+    0 24px 48px rgba(0, 0, 0, 0.52),
     inset 0 1px 0 rgba(255, 241, 220, 0.28),
     inset 0 -1px 0 rgba(224, 75, 88, 0.18),
-    inset 1px 0 0 rgba(255, 241, 220, 0.09);
-  transition:
-    border-color 300ms var(--ease),
-    box-shadow 300ms var(--ease);
+    inset 1px 0 0 rgba(255, 241, 220, 0.1);
+  transform: translateZ(0);
+  contain: layout paint;
+  transition: border-color 260ms var(--ease);
 }
 
 .nocterra-glass-card::before {
@@ -663,29 +663,9 @@ body.drawer-open .site-header {
     transparent 70%
   );
   pointer-events: none;
+  opacity: 0.85;
   transform: translate3d(0, 0, 0);
-  transition: transform 550ms var(--ease);
-}
-
-.nocterra-glass-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 241, 220, 0.34) 0%,
-    rgba(220, 199, 165, 0.12) 30%,
-    transparent 58%,
-    rgba(224, 75, 88, 0.24) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+  transition: transform 500ms var(--ease), opacity 260ms var(--ease);
 }
 
 .nocterra-glass-card > * {
@@ -695,16 +675,25 @@ body.drawer-open .site-header {
 
 @media (hover: hover) and (pointer: fine) {
   .nocterra-glass-card:hover {
-    border-color: rgba(255, 241, 220, 0.26);
-    box-shadow:
-      0 32px 72px rgba(0, 0, 0, 0.64),
-      0 0 42px rgba(224, 75, 88, 0.12),
-      inset 0 1px 0 rgba(255, 241, 220, 0.36),
-      inset 0 -1px 0 rgba(224, 75, 88, 0.24);
+    border-color: rgba(255, 241, 220, 0.28);
   }
 
   .nocterra-glass-card:hover::before {
-    transform: translate3d(5%, 3%, 0);
+    opacity: 1;
+    transform: translate3d(4%, 2.5%, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .nocterra-glass-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: linear-gradient(
+      135deg,
+      rgba(34, 22, 24, 0.88) 0%,
+      rgba(22, 13, 16, 0.92) 48%,
+      rgba(12, 9, 11, 0.95) 100%
+    );
   }
 }
 
