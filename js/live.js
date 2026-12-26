@@ -109,11 +109,6 @@ async function loadRepos() {
       }
 
       renderSkillsList(liveSkills);
-      const statusEl = document.getElementById('skills-status');
-      if (statusEl) {
-        statusEl.textContent = 'LIVE · GITHUB';
-        statusEl.classList.add('is-live');
-      }
     }
   }
 
