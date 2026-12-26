@@ -49,77 +49,54 @@ function initDirectionalReveals(reduced) {
 }
 
 /**
- * Lightweight desktop lerp smooth-scroll (zero dependencies).
- * Touch/mobile keeps native OS momentum scrolling; yields to anchors/scrollbar/keyboard.
+ * Lenis Smooth Scroll (zero-jank desktop + touch inertia)
+ * Syncs with drawer state, anchor links, and back-to-top button.
  */
-function initSmoothWheelScroll() {
-  let targetY = window.scrollY;
-  let currentY = window.scrollY;
-  let rafId = 0;
+function initLenisScroll(reduced) {
+  if (reduced || typeof window.Lenis !== 'function') return null;
 
-  const maxScroll = () =>
-    Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-  const syncFromWindow = () => {
-    if (!rafId) {
-      targetY = window.scrollY;
-      currentY = window.scrollY;
-    }
-  };
-
-  const step = () => {
-    const diff = targetY - currentY;
-    if (Math.abs(diff) < 0.5) {
-      currentY = targetY;
-      window.scrollTo({ top: currentY, behavior: 'instant' });
-      rafId = 0;
-      return;
-    }
-    currentY += diff * 0.1;
-    window.scrollTo({ top: currentY, behavior: 'instant' });
-    rafId = window.requestAnimationFrame(step);
-  };
-
-  window.addEventListener(
-    'wheel',
-    (e) => {
-      if (e.ctrlKey || e.metaKey || document.body.classList.contains('drawer-open')) return;
-      e.preventDefault();
-      if (!rafId) {
-        currentY = window.scrollY;
-        targetY = window.scrollY;
-      }
-      targetY = clamp(targetY + e.deltaY, 0, maxScroll());
-      if (!rafId) rafId = window.requestAnimationFrame(step);
-    },
-    { passive: false }
-  );
-
-  // Stop wheel lerp immediately if user clicks anchor, presses keys, or drags scrollbar
-  window.addEventListener('scroll', syncFromWindow, { passive: true });
-  document.addEventListener('pointerdown', (e) => {
-    if (e.clientX >= document.documentElement.clientWidth - 20 && rafId) {
-      window.cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
+  const lenis = new window.Lenis({
+    lerp: 0.09,
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.4,
   });
-  document.querySelectorAll('a[href^="#"], #back-to-top').forEach((el) => {
-    el.addEventListener('click', () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
+
+  const bodyObserver = new MutationObserver(() => {
+    if (document.body.classList.contains('drawer-open')) lenis.stop();
+    else lenis.start();
+  });
+  bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const id = anchor.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: 0 });
     });
   });
-  document.addEventListener('keydown', (e) => {
-    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key) && rafId) {
-      window.cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-  });
+
+  const topBtn = document.getElementById('back-to-top');
+  if (topBtn) {
+    topBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      lenis.scrollTo(0);
+    });
+  }
+
+  const raf = (time) => {
+    lenis.raf(time);
+    window.requestAnimationFrame(raf);
+  };
+  window.requestAnimationFrame(raf);
+
+  return lenis;
 }
 
-function initScrollChoreography(reduced) {
+function initScrollChoreography(reduced, lenis) {
   const header = document.getElementById('site-header');
   const progressBar = document.querySelector('.scroll-progress');
   const stars = document.querySelector('.cosmos__stars');
@@ -132,9 +109,9 @@ function initScrollChoreography(reduced) {
   let lastY = window.scrollY;
   let ticking = false;
 
-  const update = () => {
+  const update = (scrollYOverride) => {
     ticking = false;
-    const y = window.scrollY;
+    const y = typeof scrollYOverride === 'number' ? scrollYOverride : window.scrollY;
     const maxY = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxY > 0 ? clamp(y / maxY, 0, 1) : 0;
 
@@ -165,30 +142,32 @@ function initScrollChoreography(reduced) {
       stars.style.transform = `translate3d(0, ${driftY.toFixed(2)}px, 0)`;
     }
 
-    // 4. Portrait & banner parallax
+    // 4. Portrait & banner parallax (read all rects first to avoid layout thrash)
     const vh = window.innerHeight;
-    parallaxItems.forEach((item) => {
-      let offset = 0;
-      if (item.isHero) {
-        offset = clamp(y * item.speed, -36, 36);
-      } else {
-        const rect = item.el.getBoundingClientRect();
-        const center = rect.top + rect.height / 2;
-        offset = clamp((vh / 2 - center) * item.speed, -26, 26);
-      }
-      item.el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+    const offsets = parallaxItems.map((item) => {
+      if (item.isHero) return clamp(y * item.speed, -36, 36);
+      const rect = item.el.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      return clamp((vh / 2 - center) * item.speed, -26, 26);
+    });
+    parallaxItems.forEach((item, idx) => {
+      item.el.style.transform = `translate3d(0, ${offsets[idx].toFixed(2)}px, 0)`;
     });
   };
 
   const onScroll = () => {
     if (!ticking) {
       ticking = true;
-      window.requestAnimationFrame(update);
+      window.requestAnimationFrame(() => update());
     }
   };
 
   update();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  if (lenis) {
+    lenis.on('scroll', ({ scroll }) => update(scroll));
+  } else {
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
   window.addEventListener('resize', onScroll, { passive: true });
 }
 
@@ -286,7 +265,7 @@ function initPointerFX() {
   });
 }
 
-function initGameRails(reduced) {
+function initGameRails(reduced, lenis) {
   const viewport = document.querySelector('.rail-viewport');
   const tracks = Array.from(document.querySelectorAll('[data-scroll-rail]'));
   if (!viewport || !tracks.length || reduced) return;
@@ -330,7 +309,8 @@ function initGameRails(reduced) {
     document.fonts.ready.then(measure);
   }
 
-  let scrollCurrent = window.scrollY * SCROLL_FACTOR;
+  const getScrollY = () => (lenis ? lenis.scroll : window.scrollY);
+  let scrollCurrent = getScrollY() * SCROLL_FACTOR;
   let lastTime = performance.now();
   let rafId = 0;
   let isVisible = true;
@@ -339,7 +319,7 @@ function initGameRails(reduced) {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
 
-    const scrollTarget = window.scrollY * SCROLL_FACTOR;
+    const scrollTarget = getScrollY() * SCROLL_FACTOR;
     scrollCurrent += (scrollTarget - scrollCurrent) * (1 - Math.exp(-10 * dt));
 
     state.forEach((item) => {
@@ -393,11 +373,11 @@ export function initMotion() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  const lenis = initLenisScroll(reduced);
   initDirectionalReveals(reduced);
-  initScrollChoreography(reduced);
-  initGameRails(reduced);
+  initScrollChoreography(reduced, lenis);
+  initGameRails(reduced, lenis);
   if (finePointer && !reduced) {
-    initSmoothWheelScroll();
     initPointerFX();
   }
 }

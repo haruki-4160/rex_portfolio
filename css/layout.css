@@ -626,7 +626,7 @@ body.drawer-open .site-header {
 }
 
 /* --------------------------------------------------------------------------
-   01 // NOCTERRA Showcase — Unified Liquid Glass Card (GPU-lightweight)
+   01 // NOCTERRA Showcase — Unified Liquid Glass Card (Zero-lag GPU)
    -------------------------------------------------------------------------- */
 .nocterra-glass-card {
   position: relative;
@@ -637,18 +637,15 @@ body.drawer-open .site-header {
     135deg,
     rgba(255, 241, 220, 0.085) 0%,
     rgba(224, 75, 88, 0.055) 42%,
-    rgba(14, 10, 12, 0.72) 100%
+    rgba(14, 10, 12, 0.84) 100%
   );
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 241, 220, 0.18);
   box-shadow:
-    0 24px 48px rgba(0, 0, 0, 0.52),
+    0 20px 44px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 241, 220, 0.28),
     inset 0 -1px 0 rgba(224, 75, 88, 0.18),
     inset 1px 0 0 rgba(255, 241, 220, 0.1);
   transform: translateZ(0);
-  contain: layout paint;
   transition: border-color 260ms var(--ease);
 }
 
@@ -684,19 +681,6 @@ body.drawer-open .site-header {
   }
 }
 
-@media (max-width: 767px) {
-  .nocterra-glass-card {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: linear-gradient(
-      135deg,
-      rgba(34, 22, 24, 0.88) 0%,
-      rgba(22, 13, 16, 0.92) 48%,
-      rgba(12, 9, 11, 0.95) 100%
-    );
-  }
-}
-
 .banner-stage {
   width: 100%;
   border-radius: 14px;
@@ -705,7 +689,6 @@ body.drawer-open .site-header {
   aspect-ratio: 8 / 3;
   background: var(--surface-solid);
   margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
 }
 
 .banner-stage picture {
