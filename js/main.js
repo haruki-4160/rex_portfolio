@@ -238,12 +238,40 @@ function initInspectGuard() {
   } catch {}
 }
 
+function initPfpLightbox() {
+  const trigger = document.getElementById('pfp-trigger');
+  const lightbox = document.getElementById('pfp-lightbox');
+  if (!trigger || !lightbox) return;
+
+  const closeBtn = lightbox.querySelector('.pfp-lightbox__close');
+  let isOpen = false;
+
+  const setOpen = (next) => {
+    isOpen = next;
+    lightbox.classList.toggle('is-open', next);
+    lightbox.setAttribute('aria-hidden', String(!next));
+    if (!next) trigger.focus();
+  };
+
+  trigger.addEventListener('click', () => setOpen(true));
+  if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target.closest('.pfp-lightbox__stage img')) {
+      setOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) setOpen(false);
+  });
+}
+
 initIntro();
 initMobileDrawer();
 initActiveNav();
 initCopy();
 initBackToTop();
 renderSkills();
+initPfpLightbox();
 initInspectGuard();
 initMotion();
 initLiveData();

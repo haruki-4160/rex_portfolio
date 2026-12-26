@@ -341,7 +341,13 @@
             <div class="eclipse-portrait" data-parallax="0.1">
               <div class="eclipse-orbit eclipse-orbit--outer" aria-hidden="true"></div>
               <div class="eclipse-orbit eclipse-orbit--inner" aria-hidden="true"></div>
-              <div class="eclipse-portrait__frame" data-reveal="iris">
+              <button
+                class="eclipse-portrait__frame"
+                id="pfp-trigger"
+                type="button"
+                data-reveal="iris"
+                aria-label="Zoom REX profile picture"
+              >
                 <picture>
                   <source
                     type="image/webp"
@@ -357,7 +363,7 @@
                     decoding="async"
                   />
                 </picture>
-              </div>
+              </button>
               <span class="eclipse-portrait__tag mono-label" aria-hidden="true">
                 EST. 2025
               </span>
@@ -841,6 +847,32 @@
         </div>
       </div>
     </footer>
+
+    <div
+      id="pfp-lightbox"
+      class="pfp-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="REX profile picture"
+      aria-hidden="true"
+    >
+      <button class="pfp-lightbox__close mono-label" type="button" aria-label="Close zoomed image">
+        &times; CLOSE
+      </button>
+      <div class="pfp-lightbox__stage">
+        <picture>
+          <source type="image/webp" srcset="assets/rex-800.webp 800w" sizes="min(86vw, 480px)" />
+          <img
+            src="images/rex.png"
+            width="1200"
+            height="1200"
+            alt="REX — Owner of NOCTERRA"
+            decoding="async"
+          />
+        </picture>
+        <p class="pfp-lightbox__caption mono-label">REX &nbsp;&middot;&nbsp; @rexn0ir</p>
+      </div>
+    </div>
 
     <div id="copy-toast" class="copy-toast mono-label" role="status" aria-live="polite"></div>
 
